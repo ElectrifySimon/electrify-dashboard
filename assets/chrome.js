@@ -157,6 +157,31 @@
   }
 
   /* ------------------------------------------------------------ download */
+  function theme() {
+    var btn = document.getElementById('theme');
+    var ico = document.getElementById('theme-i');
+    var txt = document.getElementById('theme-t');
+    var MOON = '<svg class="ic"><use href="#i-moon"></use></svg>';
+    var SUN = '<svg class="ic"><use href="#i-sun"></use></svg>';
+    function apply(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+      var dark = mode === 'dark';
+      if (ico) ico.innerHTML = dark ? SUN : MOON;
+      if (txt) txt.textContent = dark ? 'Light' : 'Dark';
+      if (btn) btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      if (window.__contour) window.__contour.redraw();
+      try { localStorage.setItem('pla-theme', mode); } catch (e) {}
+      window.dispatchEvent(new Event('resize'));
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('pla-theme'); } catch (e) {}
+    apply(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    if (btn) btn.addEventListener('click', function () {
+      apply(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  /* ------------------------------------------------------------ download */
   function download() {
     var btn = document.getElementById('dl');
     if (!btn) return;
