@@ -26,6 +26,10 @@
       lineStyle: { width: 2, color: color }, itemStyle: { color: color } }, opts || {});
   }
   function legend() {
+    if (window.innerWidth < 760) {
+      return { bottom: 0, type: 'plain', icon: 'roundRect', itemWidth: 8, itemHeight: 8, itemGap: 8,
+        textStyle: { color: MUTED, fontSize: 9.5 } };
+    }
     return { bottom: 0, type: 'scroll', icon: 'roundRect', itemWidth: 10, itemHeight: 10, itemGap: 13,
       textStyle: { color: MUTED, fontSize: 10.5 } };
   }
