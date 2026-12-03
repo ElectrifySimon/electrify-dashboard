@@ -138,9 +138,6 @@
       { t: 'Flexible capacity, EU-27', v: up ? fmt(up / 1000, 0) : '164', u: 'GW',
         d: '2030, upward response, 22% of peak demand.',
         go: 'planning', label: 'Planning', ico: 'i-gauge' },
-      { t: 'Hours in the series', v: fmt(de.length, 0), u: 'h',
-        d: 'One full year, hour by hour, and how to read it.',
-        go: 'method', label: 'Method', ico: 'i-table-2' }
     ];
 
     host.innerHTML = items.map(function (k) {
