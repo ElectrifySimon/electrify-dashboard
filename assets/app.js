@@ -36,8 +36,8 @@
       unit: 'Mean household electrical input (W) by hour, heat pump households, Lower Saxony, 2018 to 2020.', fig: 'Figure 14'
     },
     fig17: {
-      head: 'Belgian households put 6% of their daily electricity into the six o\'clock hour, and that evening peak has barely moved in three years.',
-      unit: 'Share of daily consumption per hour (%), Denmark, 2021 to 2023.', fig: 'Figure 17'
+      head: 'Danish households put 6% of their daily electricity into the six o\'clock hour, and that evening peak has barely moved in three years.',
+      unit: 'Share of daily consumption per hour (%), household sector, Denmark, 2021 to 2023.', fig: 'Figure 17'
     },
     fig18: {
       head: 'Data centre load stays inside a 5% band all day, so its shape comes from the use case rather than from the clock.',
@@ -316,7 +316,7 @@
   function mountScreen(name) {
     var map = {
       overview: [['chart-fig1', 'fig1'], ['chart-fig4', 'fig4'], ['chart-fig5', 'fig5']],
-      profiles: [['chart-fig2', 'fig2'], ['chart-profile', null]],
+      profiles: [['chart-fig2', 'fig2'], ['chart-fig17', 'fig17']],
       buildings: [['chart-fig14', 'fig14'], ['chart-fig16', 'fig16'], ['chart-fig13', 'fig13'], ['chart-fig18', 'fig18']],
       transport: [['chart-fig19', 'fig19']],
       industry: [['chart-fig23', 'fig23']],

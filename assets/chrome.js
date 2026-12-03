@@ -114,41 +114,36 @@
     if (best !== null) acShare = best * 100;
 
     var items = [
-      { n: peak ? fmt(peak, 1) : '92.6', u: 'GW', l: 'Peak hourly demand, Germany 2024' },
-      { n: peak && low ? fmt(peak / low, 1) : '2.1', u: '×', l: 'Busiest hour against quietest' },
-      { n: up ? fmt(up / 1000, 0) : '—', u: 'GW', l: 'Flexible capacity upward, EU-27, 2030' },
-      { n: lowHours !== null ? lowHours : '—', u: '%', l: 'Hours a year residual demand stays below 10 GW' },
-      { n: acShare !== null ? fmt(acShare, 0) : '—', u: '%', l: 'Air conditioning share of daily demand, India, June' }
+      { t: 'Peak hourly demand, Germany 2024', v: peak ? fmt(peak, 1) : '81.5', u: 'GW',
+        d: 'The highest hour of the year lands on a July afternoon, not in the cold months.',
+        go: 'overview', label: 'Open the overview', ico: 'i-chart-column' },
+      { t: 'Busiest hour against quietest', v: peak && low ? fmt(peak / low, 1) : '2.2', u: '\u00d7',
+        d: 'The range the fleet has to cover inside a single year.',
+        go: 'overview', label: 'Open the overview', ico: 'i-activity' },
+      { t: 'Flexible capacity, EU-27 2030', v: up ? fmt(up / 1000, 0) : '164', u: 'GW',
+        d: 'Upward response, 22% of peak demand. Vehicles and heating carry most of it.',
+        go: 'planning', label: 'Open planning', ico: 'i-plug-zap' },
+      { t: 'Hours with residual demand below 10 GW', v: lowHours !== null ? lowHours : 1, u: '%',
+        d: 'Rare hours when wind and solar cover nearly everything.',
+        go: 'planning', label: 'Open planning', ico: 'i-gauge' },
+      { t: 'Air conditioning share, hottest day India', v: acShare !== null ? fmt(acShare, 0) : 43, u: '%',
+        d: 'Share of daily demand on the single hottest summer day.',
+        go: 'buildings', label: 'Open buildings', ico: 'i-sun' }
     ];
 
     host.innerHTML = items.map(function (k) {
-      return '<div class="kpi"><div class="n">' + k.n + '<span class="u">' + k.u + '</span></div>' +
-             '<div class="l">' + k.l + '</div></div>';
+      return '<button class="kpi" type="button" data-go="' + k.go + '">' +
+        '<div class="t"><svg class="ic" aria-hidden="true"><use href="#' + k.ico + '"></use></svg><span>' + k.t + '</span></div>' +
+        '<div class="v">' + k.v + ' <em>' + k.u + '</em></div>' +
+        '<div class="d">' + k.d + '</div>' +
+        '<div class="go">' + k.label + ' \u2192</div></button>';
     }).join('');
-  }
 
-  /* --------------------------------------------------------------- theme */
-  function theme() {
-    var btn = document.getElementById('theme');
-    var ico = document.getElementById('theme-i');
-    var txt = document.getElementById('theme-t');
-    var MOON = '<svg class="ic"><use href="#i-moon"></use></svg>';
-    var SUN = '<svg class="ic"><use href="#i-sun"></use></svg>';
-    function apply(mode) {
-      document.documentElement.setAttribute('data-theme', mode);
-      var dark = mode === 'dark';
-      if (ico) ico.innerHTML = dark ? SUN : MOON;
-      if (txt) txt.textContent = dark ? 'Light' : 'Dark';
-      if (btn) btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-      if (window.__contour) window.__contour.redraw();
-      try { localStorage.setItem('pla-theme', mode); } catch (e) {}
-      window.dispatchEvent(new Event('resize'));
-    }
-    var saved = null;
-    try { saved = localStorage.getItem('pla-theme'); } catch (e) {}
-    apply(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-    if (btn) btn.addEventListener('click', function () {
-      apply(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    host.querySelectorAll('.kpi').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var tab = document.getElementById('tab-' + b.dataset.go);
+        if (tab) { tab.click(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      });
     });
   }
 
