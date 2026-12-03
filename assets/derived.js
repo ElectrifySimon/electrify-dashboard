@@ -269,25 +269,6 @@
     'chart-actemp': { el: 'chart-actemp', opt: fig13ACTemp }
   };
 
-  function mountAll() {
-    Object.keys(CHARTS).forEach(function (id) {
-      var node = document.getElementById(id);
-      if (!node || !window.echarts) return;
-      if (!instances[id] && node.clientWidth > 0) {
-        instances[id] = window.echarts.init(node, null, { renderer: 'canvas' });
-        instances[id].setOption(CHARTS[id].opt());
-      }
-    });
-  }
-  function resizeAll() {
-    Object.keys(instances).forEach(function (id) { instances[id].resize(); });
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    setTimeout(mountAll, 120);
-    document.querySelectorAll('.tab').forEach(function (b) {
-      b.addEventListener('click', function () { setTimeout(function () { mountAll(); resizeAll(); }, 60); });
-    });
-    window.addEventListener('resize', function () { setTimeout(resizeAll, 80); });
-  });
+  window.__PLOT_BUILDERS = window.__PLOT_BUILDERS || {};
+  Object.keys(CHARTS).forEach(function (id) { window.__PLOT_BUILDERS[id] = CHARTS[id].opt; });
 })();
