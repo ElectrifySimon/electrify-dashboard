@@ -100,6 +100,9 @@
       color: col, itemStyle: { color: col }, lineStyle: { width: 2, color: col },
       emphasis: { focus: 'series' }, data: data
     };
+    if (/^(demand|load|all appliances)/i.test(name) && !(opts && opts.areaStyle)) {
+      o.areaStyle = { color: col.replace('rgb(', 'rgba(').replace(')', ',.10)') };
+    }
     return Object.assign(o, opts || {});
   }
 
