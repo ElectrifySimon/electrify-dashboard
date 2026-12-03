@@ -85,11 +85,14 @@
         axisPointer: { type: 'line', lineStyle: { color: AXIS, width: 1 } },
         extraCssText: 'box-shadow:0 8px 24px -12px rgba(15,23,42,.3);border-radius:8px;'
       },
-      legend: {
-        bottom: 0, left: 'center', icon: 'roundRect', itemWidth: 9, itemHeight: 9,
-        itemGap: 13, textStyle: { color: '#475569', fontSize: 11.5 },
-        type: 'scroll', pageIconSize: 8
-      }
+      legend: (function () {
+        var phone = window.innerWidth < 760;
+        return phone
+          ? { bottom: 0, left: 'center', icon: 'roundRect', itemWidth: 8, itemHeight: 8, itemGap: 8,
+              type: 'plain', textStyle: { color: '#475569', fontSize: 9.5 } }
+          : { bottom: 0, left: 'center', icon: 'roundRect', itemWidth: 9, itemHeight: 9, itemGap: 13,
+              type: 'scroll', pageIconSize: 8, textStyle: { color: '#475569', fontSize: 11.5 } };
+      })()
     };
   }
 
@@ -381,6 +384,8 @@
 
     function show(name) {
       screens.forEach(function (s) { s.classList.toggle('is-active', s.id === 'screen-' + name); });
+      var strip = document.getElementById('kpis');
+      if (strip) strip.style.display = (name === 'overview') ? '' : 'none';
       items.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-screen') === name); });
       mountScreen(name);
       history.replaceState(null, '', '#view=' + name + (name === 'profiles' ? '&sector=' + currentSector : ''));

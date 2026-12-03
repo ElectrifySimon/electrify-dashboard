@@ -20,6 +20,16 @@
     Object.keys(BUILDS).forEach(init);
   }
 
+  var lastNarrow = window.innerWidth < 760;
+
+  function rebuildAll() {
+    Object.keys(instances).forEach(function (id) {
+      if (instances[id] && !instances[id].isDisposed() && BUILDS[id]) {
+        instances[id].setOption(BUILDS[id](), true);
+      }
+    });
+  }
+
   function resizeAll() {
     Object.keys(instances).forEach(function (id) {
       if (instances[id] && !instances[id].isDisposed()) instances[id].resize();
@@ -60,7 +70,13 @@
         setTimeout(function () { mountAll(); resizeAll(); }, 260);
       });
     });
-    window.addEventListener('resize', function () { setTimeout(resizeAll, 80); });
+    window.addEventListener('resize', function () {
+      setTimeout(function () {
+        var now = window.innerWidth < 760;
+        if (now !== lastNarrow) { lastNarrow = now; rebuildAll(); }
+        resizeAll();
+      }, 80);
+    });
   }
 
   if (document.readyState === 'loading') {
