@@ -93,13 +93,15 @@
     var low = de.length ? Math.min.apply(null, de) : null;
 
     var flex = D.fig5 ? D.fig5.rows : [];
-    var up = flex.reduce(function (a, r) { return a + (r[1] || 0); }, 0);
+    var totalRow = null;
+    flex.forEach(function (r) { if (String(r[0]).trim().toLowerCase() === 'total') totalRow = r; });
+    var up = totalRow ? totalRow[1] : flex.reduce(function (a, r) { return a + (r[1] || 0); }, 0);
 
     var ldc = D.fig3ldc ? D.fig3ldc.rows : [];
     var res = ldc.map(function (r) { return r[3]; }).filter(function (v) { return typeof v === 'number'; });
     var peakRes = res.length ? Math.max.apply(null, res) : null;
-    var lowHours = res.length && peakRes
-      ? Math.round(100 * res.filter(function (v) { return v <= peakRes * 0.3; }).length / res.length) : null;
+    var lowHours = res.length
+      ? Math.round(100 * res.filter(function (v) { return v <= 10; }).length / res.length) : null;
 
     var in13 = D.fig13 ? D.fig13.rows : [];
     var acShare = null, best = null;
@@ -114,8 +116,8 @@
     var items = [
       { n: peak ? fmt(peak, 1) : '92.6', u: 'GW', l: 'Peak hourly demand, Germany 2024' },
       { n: peak && low ? fmt(peak / low, 1) : '2.1', u: '×', l: 'Busiest hour against quietest' },
-      { n: up ? fmt(up / 1000, 0) : '—', u: 'GW', l: 'Flexible capacity upward, EU-27 2030' },
-      { n: lowHours !== null ? lowHours : '—', u: '%', l: 'Hours residual demand sits below a third of its peak' },
+      { n: up ? fmt(up / 1000, 0) : '—', u: 'GW', l: 'Flexible capacity upward, EU-27, 2030' },
+      { n: lowHours !== null ? lowHours : '—', u: '%', l: 'Hours a year residual demand stays below 10 GW' },
       { n: acShare !== null ? fmt(acShare, 0) : '—', u: '%', l: 'Air conditioning share of daily demand, India, June' }
     ];
 

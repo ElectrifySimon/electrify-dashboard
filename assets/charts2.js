@@ -157,9 +157,85 @@
     });
   }
 
+
+  function fig15() {
+    var rows = X.fig15.rows, cats = [], a = [], b = [], la = [], lb = [];
+    rows.forEach(function (r, i) {
+      cats.push(i + ':00');
+      var s19 = 0, s50 = 0;
+      for (var k = 1; k <= 8; k++) s19 += (r[k] || 0);
+      for (var k2 = 9; k2 <= 16; k2++) s50 += (r[k2] || 0);
+      a.push(r1(s19)); b.push(r1(s50));
+      la.push(r1((r[7] || 0) * 100)); lb.push(r1((r[15] || 0) * 100));
+    });
+    return base({
+      xAxis: Object.assign(base().xAxis, { data: cats, axisLabel: { color: MUTED, fontSize: 10.5, interval: 3, showMaxLabel: true } }),
+      yAxis: Object.assign(base().yAxis, { name: 'index', nameTextStyle: { color: MUTED, fontSize: 10 } }),
+      series: [
+        ln('All appliances, 2019', a, ACC, { areaStyle: { color: 'rgba(0,115,167,.12)' } }),
+        ln('All appliances, 2050', b, ACC2, { areaStyle: { color: 'rgba(243,145,58,.10)' } }),
+        ln('Lighting, 2019', la, '#94a3b8', { lineStyle: { width: 1.4, type: 'dashed', color: '#94a3b8' } }),
+        ln('Lighting, 2050', lb, '#cbd5e1', { lineStyle: { width: 1.4, type: 'dashed', color: '#cbd5e1' } })
+      ],
+      legend: legend()
+    });
+  }
+
+  function evPeak() {
+    var rows = D19(), cols = rows.columns.slice(1), cats = [], share = [];
+    cols.forEach(function (c, ci) {
+      var total = 0, evening = 0;
+      rows.rows.forEach(function (r) {
+        var v = r[ci + 1];
+        if (!n(v)) return;
+        total += v;
+        var h = parseInt(String(r[0]).slice(0, 2), 10);
+        if (h >= 17 && h <= 21) evening += v;
+      });
+      cats.push(c);
+      share.push(total ? r1(evening / total * 100) : 0);
+    });
+    return {
+      animationDuration: 420,
+      textStyle: { fontFamily: 'Figtree, sans-serif' },
+      grid: { left: 120, right: 34, top: 12, bottom: 34 },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#0f172a',
+        borderWidth: 0, textStyle: { color: '#fff', fontSize: 11.5 },
+        formatter: function (p) { return p[0].name + ': ' + p[0].value + '% of daily charging between 17:00 and 21:00'; } },
+      xAxis: { type: 'value', max: 100, splitLine: { show: false }, axisLine: { show: false },
+        axisLabel: { color: MUTED, fontSize: 10.5, formatter: '{value}%' } },
+      yAxis: { type: 'category', data: cats, axisTick: { show: false }, axisLine: { show: false },
+        axisLabel: { color: MUTED, fontSize: 10.5 } },
+      series: [{ type: 'bar', data: share, barWidth: '55%',
+        itemStyle: { color: ACC, borderRadius: [0, 3, 3, 0] },
+        label: { show: true, position: 'right', color: MUTED, fontSize: 10.5, formatter: '{c}%' } }]
+    };
+  }
+
+  function evTotal() {
+    var rows = D19(), cols = rows.columns.slice(1), cats = [], data = cols.map(function () { return []; });
+    rows.rows.forEach(function (r, i) {
+      cats.push(String(r[0]).slice(0, 5));
+      for (var c = 0; c < cols.length; c++) data[c].push(r[c + 1]);
+    });
+    var colors = [ACC, ACC2, ACC3, '#d35079', '#90d7c8'];
+    return base({
+      xAxis: Object.assign(base().xAxis, { data: cats, axisLabel: { color: MUTED, fontSize: 10.5, interval: 3, showMaxLabel: true } }),
+      yAxis: Object.assign(base().yAxis, { name: 'index', nameTextStyle: { color: MUTED, fontSize: 10 } }),
+      series: cols.map(function (c, i) {
+        return { name: c, type: 'line', stack: 'charge', data: data[i], symbol: 'none', smooth: .18,
+          lineStyle: { width: 1, color: colors[i] }, areaStyle: { color: colors[i], opacity: .55 } };
+      }),
+      legend: legend()
+    });
+  }
+
+  function D19() { return window.PLA_DATA.fig19; }
+
   var CHARTS = {
     'chart-fig7': fig7, 'chart-fig8': fig8, 'chart-fig12': fig12,
-    'chart-fig16': fig16, 'chart-fig22': fig22, 'chart-fig24': fig24
+    'chart-fig16': fig16, 'chart-fig22': fig22, 'chart-fig24': fig24,
+    'chart-fig15': fig15, 'chart-evpeak': evPeak, 'chart-evtotal': evTotal
   };
 
   function mountAll() {

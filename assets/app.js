@@ -8,48 +8,48 @@
 
   var META = {
     fig1: {
-      head: 'Winter sets the average and summer sets the extreme: February runs 61 GW against 55 GW in August, but the busiest hour of the year lands on a July afternoon at 81 GW.',
+      head: 'Winter sets the average and July sets the record, so a system sized for the coldest month still meets an 81 GW afternoon in summer.',
       unit: 'Hourly electricity demand (GW), Germany, 2024.', fig: 'Figure 1'
     },
     fig2: {
-      head: 'A week in June still moves 36 GW, so the annual average understates what the system has to meet.',
-      unit: 'Hourly electricity demand (GW), a week in June 2024.', fig: 'Figure 2'
+      head: 'A single week in June moves 36 GW, so the annual average hides the range a system has to cover.',
+      unit: 'Hourly electricity demand (GW), one week in June 2024.', fig: 'Figure 2'
     },
     fig3ldc: {
-      head: 'Wind and solar push residual demand close to zero for most of the year, but the hours near 70 GW still decide the fleet.',
-      unit: 'Load duration and residual load duration (GW), Germany, 2024, by hour of the year.', fig: 'Figure 3'
+      head: 'Wind and solar cut residual demand to 1.7 GW at their best hour, and for 99% of the year the system still serves more than 10 GW.',
+      unit: 'Load and residual load duration curves (GW), Germany, 2024, hours sorted by rarity.', fig: 'Figure 3'
     },
     fig4: {
-      head: 'Solar empties the middle of the day, and the system has three hours to replace 157 GW as the sun sets.',
-      unit: 'Residual demand by source (GW), California, 21 June 2024.', fig: 'Figure 4'
+      head: 'Residual demand nearly triples between late morning and eight in the evening, a 246 GW climb the system has to cover in nine hours.',
+      unit: 'Demand and residual demand by source (GW), California, 21 June 2024.', fig: 'Figure 4'
     },
     fig5: {
-      head: 'Flexibility covers 22% of EU peak demand upward and 17% downward, and most of it sits in vehicles and heating.',
-      unit: 'Flexible power by technology (MW), EU-27, 2030.', fig: 'Figure 5'
+      head: 'Flexible capacity reaches 164 GW upward and 130 GW downward in the EU-27, 22% and 17% of peak demand, and most of it sits in vehicles and heating.',
+      unit: 'Flexible power by technology (GW), EU-27, 2030.', fig: 'Figure 5'
     },
     fig13: {
-      head: "Air conditioning carries 43% of India's daily demand in June, and almost none of it in winter.",
-      unit: 'Daily electricity demand (TWh per day), India, 2050s, high-emissions case.', fig: 'Figure 13'
+      head: 'Air conditioning carries 43% of daily demand on the hottest day in India and almost none in winter, so the same grid has two different summers to plan for.',
+      unit: 'Daily electricity demand and air conditioning demand (TWh per day), India, 2050s, high-emissions case.', fig: 'Figure 13'
     },
     fig14: {
-      head: 'Heat pumps peak at five in the morning, four hours before the standard profile planners still use.',
-      unit: 'Average household demand (W) by hour, Lower Saxony, 2018 to 2020.', fig: 'Figure 14'
+      head: 'A winter heat pump day peaks at five in the morning at 1.06 kW per household, nearly five times the summer level, so heating rather than hot water sets the shape.',
+      unit: 'Mean household electrical input (W) by hour, heat pump households, Lower Saxony, 2018 to 2020.', fig: 'Figure 14'
     },
     fig17: {
-      head: 'Households draw a steady share of their daily electricity around the clock.',
+      head: 'Belgian households put 6% of their daily electricity into the six o\'clock hour, and that evening peak has barely moved in three years.',
       unit: 'Share of daily consumption per hour (%), Denmark, 2021 to 2023.', fig: 'Figure 17'
     },
     fig18: {
-      head: 'Data centre demand moves by 5% across the day, so the problem is volume, not shape.',
+      head: 'Data centre load stays inside a 5% band all day, so its shape comes from the use case rather than from the clock.',
       unit: 'Normalised demand by hour (share of daily total), five operating cases.', fig: 'Figure 18'
     },
     fig19: {
-      head: 'Cars charge at eight in the evening, trucks at ten and two-wheelers at midnight, so each fleet loads the grid at a different hour.',
-      unit: 'Normalised charging profile by vehicle class (index, 1 = daily peak).', fig: 'Figure 19'
+      head: 'Cars put 43% of their charging inside the evening peak, while two- and three-wheelers charge after midnight, so each fleet loads the grid at a different hour.',
+      unit: 'Normalised charging profile by vehicle class (index, 1 = each class peak), 24 hours.', fig: 'Figure 19'
     },
     fig23: {
-      head: 'Cement runs flat around the clock, while chemicals and aluminium swing by a factor of two.',
-      unit: 'Illustrative load by sub-sector (index, 1 = annual average).', fig: 'Figure 23'
+      head: 'Cement holds a flat load around the clock while chemicals double and other industry moves by a factor of three across the day.',
+      unit: 'Illustrative hourly load by industry sub-sector (index, 1 = annual average).', fig: 'Figure 23'
     }
   };
 
@@ -316,9 +316,11 @@
   function mountScreen(name) {
     var map = {
       overview: [['chart-fig1', 'fig1'], ['chart-fig4', 'fig4'], ['chart-fig5', 'fig5']],
-      profiles: [['chart-fig2', 'fig2'], ['chart-fig13', 'fig13'], ['chart-profile', null]],
-      sectors: [['chart-fig14', 'fig14'], ['chart-fig19', 'fig19'], ['chart-fig23', 'fig23'], ['chart-fig18', 'fig18']],
-      planning: [['chart-fig3ldc', 'fig3ldc'], ['chart-fig13b', 'fig13'], ['chart-fig17', 'fig17']],
+      profiles: [['chart-fig2', 'fig2'], ['chart-profile', null]],
+      buildings: [['chart-fig14', 'fig14'], ['chart-fig16', 'fig16'], ['chart-fig13', 'fig13'], ['chart-fig18', 'fig18']],
+      transport: [['chart-fig19', 'fig19']],
+      industry: [['chart-fig23', 'fig23']],
+      planning: [['chart-fig3ldc', 'fig3ldc'], ['chart-fig17', 'fig17']],
       method: []
     }[name] || [];
     map.forEach(function (pair) {
