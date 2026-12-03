@@ -121,7 +121,7 @@
 
     var items = [
       { t: 'Peak demand, Germany 2024', v: peak ? fmt(peak, 1) : '81.5', u: 'GW',
-        d: 'A July afternoon sets the record, not the cold months.',
+        d: 'A July afternoon sets the record, and February sets the average.',
         go: 'overview', label: 'Overview', ico: 'i-chart-column' },
       { t: 'Range in one June week', v: range2 ? fmt(range2, 0) : '36', u: 'GW',
         d: 'The annual average hides a range this wide.',

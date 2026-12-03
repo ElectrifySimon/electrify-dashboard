@@ -21,18 +21,18 @@
     },
     fig4: {
       head: 'Residual demand nearly triples between late morning and eight in the evening, a 246 GW climb the system has to cover in nine hours.',
-      unit: 'Demand and residual demand by source (GW), California, 21 June 2024.', fig: 'Figure 4'
+      unit: 'Generation by source and residual demand (GW), California, 21 June 2024.', fig: 'Figure 4'
     },
     fig5: {
-      head: 'Flexible capacity reaches 164 GW upward and 130 GW downward in the EU-27, 22% and 17% of peak demand, and most of it sits in vehicles and heating.',
+      head: 'Vehicles and electric heating carry most of the 164 GW the EU-27 can flex upward in 2030, which is 22% of peak demand.',
       unit: 'Flexible power by technology (GW), EU-27, 2030.', fig: 'Figure 5'
     },
     fig13: {
-      head: 'Air conditioning carries 43% of daily demand on the hottest day in India and almost none in winter, so the same grid has two different summers to plan for.',
+      head: 'Air conditioning carries 43% of demand on the hottest day in India, so cooling sets the summer peak.',
       unit: 'Daily electricity demand and air conditioning demand (TWh per day), India, 2050s, high-emissions case.', fig: 'Figure 13'
     },
     fig14: {
-      head: 'A winter heat pump day peaks at five in the morning at 1.06 kW per household, nearly five times the summer level, so heating rather than hot water sets the shape.',
+      head: 'A heat pump household draws 1.06 kW at five in the morning in winter, nearly five times its summer level, so heating sets the morning peak.',
       unit: 'Mean household electrical input (W) by hour, heat pump households, Lower Saxony, 2018 to 2020.', fig: 'Figure 14'
     },
     fig17: {
@@ -40,11 +40,11 @@
       unit: 'Share of daily consumption per hour (%), household sector, Denmark, 2021 to 2023.', fig: 'Figure 17'
     },
     fig18: {
-      head: 'Data centre load stays inside a 5% band all day, so its shape comes from the use case rather than from the clock.',
+      head: 'Data centre load stays inside a 5% band all day, so what the servers do decides its shape.',
       unit: 'Normalised demand by hour (share of daily total), five operating cases.', fig: 'Figure 18'
     },
     fig19: {
-      head: 'Cars put 43% of their charging inside the evening peak, while two- and three-wheelers charge after midnight, so each fleet loads the grid at a different hour.',
+      head: 'Cars put 43% of their charging inside the evening peak while two- and three-wheelers charge after midnight, so each fleet loads the grid at a different hour.',
       unit: 'Normalised charging profile by vehicle class (index, 1 = each class peak), 24 hours.', fig: 'Figure 19'
     },
     fig23: {
