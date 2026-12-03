@@ -1,0 +1,5 @@
+_build/
+_enc/
+plain/
+.passphrase
+gate-template.html
