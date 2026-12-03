@@ -238,23 +238,6 @@
     'chart-fig15': fig15, 'chart-evpeak': evPeak, 'chart-evtotal': evTotal
   };
 
-  function mountAll() {
-    Object.keys(CHARTS).forEach(function (id) {
-      var node = document.getElementById(id);
-      if (!node || !window.echarts) return;
-      if (!instances[id] && node.clientWidth > 0) {
-        instances[id] = window.echarts.init(node, null, { renderer: 'canvas' });
-        instances[id].setOption(CHARTS[id]());
-      }
-    });
-  }
-  function resizeAll() { Object.keys(instances).forEach(function (id) { instances[id].resize(); }); }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    setTimeout(mountAll, 160);
-    document.querySelectorAll('.tab').forEach(function (b) {
-      b.addEventListener('click', function () { setTimeout(function () { mountAll(); resizeAll(); }, 70); });
-    });
-    window.addEventListener('resize', function () { setTimeout(resizeAll, 90); });
-  });
+  window.__PLOT_BUILDERS = window.__PLOT_BUILDERS || {};
+  Object.keys(CHARTS).forEach(function (id) { window.__PLOT_BUILDERS[id] = CHARTS[id]; });
 })();
