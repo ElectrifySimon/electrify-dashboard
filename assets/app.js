@@ -8,7 +8,7 @@
 
   var META = {
     fig1: {
-      head: 'German demand more than doubles between its quietest and busiest hour, and the peak falls in winter.',
+      head: 'Winter sets the average and summer sets the extreme: February runs 61 GW against 55 GW in August, but the busiest hour of the year lands on a July afternoon at 81 GW.',
       unit: 'Hourly electricity demand (GW), Germany, 2024.', fig: 'Figure 1'
     },
     fig2: {
@@ -125,8 +125,8 @@
       }
       var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       o.xAxis = axisCommon({ type: 'category', boundaryGap: false, data: dd,
-        axisLabel: { color: MUTED, fontSize: 11, hideOverlap: true,
-          interval: function (i) { return i % step === 0 || i === dd.length - 1; },
+        axisLabel: { color: MUTED, fontSize: 11, hideOverlap: false,
+          interval: function (i) { return narrow() ? i % step === 0 : dd[i].slice(8, 10) === '01'; },
           formatter: function (v) { var m = parseInt(v.slice(5, 7), 10) - 1; return MON[m]; } },
         splitLine: { show: false } });
       o.yAxis = axisCommon({ type: 'value', scale: true });
