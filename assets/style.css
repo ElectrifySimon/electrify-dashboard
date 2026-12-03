@@ -79,7 +79,7 @@ body{
 .btn-dl:hover{transform:translateY(-1px);box-shadow:var(--e2);filter:brightness(1.06)}
 
 /* kpis: title, value, one line of context, and a way into the tab */
-.kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 16px}
 .kpi{display:flex;flex-direction:column;background:var(--surface);border:1px solid transparent;
   border-radius:14px;padding:12px 13px 11px;box-shadow:var(--e2);text-align:left;cursor:pointer;
   font:inherit;color:var(--ink);transition:border-color .16s ease,transform .16s ease}
@@ -188,4 +188,4 @@ body{
   font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:border-color .16s,color .16s}
 .ghostbtn:hover{border-color:var(--accent);color:var(--accent)}
 .ghostbtn .ic{width:13px;height:13px}
-@media(max-width:1250px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1250px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
