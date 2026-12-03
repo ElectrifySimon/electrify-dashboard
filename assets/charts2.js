@@ -42,9 +42,9 @@
           formatter: function (v, i) { return DAYS[i / 24] || ''; }, showMaxLabel: false } }),
       yAxis: Object.assign(base().yAxis, { name: 'GW', nameTextStyle: { color: MUTED, fontSize: 10 } }),
       series: [
-        ln('Demand', load, ACC),
+        ln('Demand', load, ACC, { areaStyle: { color: 'rgba(0,115,167,.10)' } }),
         ln('Wind', wind, ACC3),
-        ln('Solar', solar, ACC2, { areaStyle: { color: 'rgba(243,145,58,.10)' } })
+        ln('Solar', solar, ACC2)
       ],
       legend: legend()
     });

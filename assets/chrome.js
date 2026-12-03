@@ -90,6 +90,12 @@
     if (!host) return;
     var de = col('fig1', 1);
     var peak = de.length ? Math.max.apply(null, de) : null;
+    var w2 = col('fig2', 1);
+    var range2 = w2.length ? Math.max.apply(null, w2) - Math.min.apply(null, w2) : null;
+    var EXTRA = window.AVRIL_EXTRA || {};
+    var cem = (EXTRA.fig23 && EXTRA.fig23.rows) || [];
+    var cemVals = cem.map(function (r) { return r[3]; }).filter(function (v) { return typeof v === 'number' && v > 0; });
+    var cementRatio = cemVals.length ? Math.max.apply(null, cemVals) / Math.min.apply(null, cemVals) : null;
     var low = de.length ? Math.min.apply(null, de) : null;
 
     var flex = D.fig5 ? D.fig5.rows : [];
@@ -114,21 +120,27 @@
     if (best !== null) acShare = best * 100;
 
     var items = [
-      { t: 'Peak hourly demand, Germany 2024', v: peak ? fmt(peak, 1) : '81.5', u: 'GW',
-        d: 'The highest hour of the year lands on a July afternoon, not in the cold months.',
-        go: 'overview', label: 'Open the overview', ico: 'i-chart-column' },
-      { t: 'Busiest hour against quietest', v: peak && low ? fmt(peak / low, 1) : '2.2', u: '\u00d7',
-        d: 'The range the fleet has to cover inside a single year.',
-        go: 'overview', label: 'Open the overview', ico: 'i-activity' },
-      { t: 'Flexible capacity, EU-27 2030', v: up ? fmt(up / 1000, 0) : '164', u: 'GW',
-        d: 'Upward response, 22% of peak demand. Vehicles and heating carry most of it.',
-        go: 'planning', label: 'Open planning', ico: 'i-plug-zap' },
-      { t: 'Hours with residual demand below 10 GW', v: lowHours !== null ? lowHours : 1, u: '%',
-        d: 'Rare hours when wind and solar cover nearly everything.',
-        go: 'planning', label: 'Open planning', ico: 'i-gauge' },
-      { t: 'Air conditioning share, hottest day India', v: acShare !== null ? fmt(acShare, 0) : 43, u: '%',
-        d: 'Share of daily demand on the single hottest summer day.',
-        go: 'buildings', label: 'Open buildings', ico: 'i-sun' }
+      { t: 'Peak demand, Germany 2024', v: peak ? fmt(peak, 1) : '81.5', u: 'GW',
+        d: 'A July afternoon sets the record, not the cold months.',
+        go: 'overview', label: 'Overview', ico: 'i-chart-column' },
+      { t: 'Range in one June week', v: range2 ? fmt(range2, 0) : '36', u: 'GW',
+        d: 'The annual average hides a range this wide.',
+        go: 'profiles', label: 'Profiles', ico: 'i-activity' },
+      { t: 'Evening load, 2050', v: '\u221246', u: '%',
+        d: 'Against 2019 at the same hour, almost all from lighting.',
+        go: 'buildings', label: 'Buildings', ico: 'i-layers' },
+      { t: 'Car charging at the peak', v: '43', u: '%',
+        d: 'Two- and three-wheelers put 17% there instead.',
+        go: 'transport', label: 'Transport', ico: 'i-plug-zap' },
+      { t: 'Cement load, one day', v: cementRatio ? fmt(cementRatio, 1) : '1.0', u: '\u00d7',
+        d: 'Flat around the clock, so it suits always-on supply.',
+        go: 'industry', label: 'Industry', ico: 'i-cpu' },
+      { t: 'Flexible capacity, EU-27', v: up ? fmt(up / 1000, 0) : '164', u: 'GW',
+        d: '2030, upward response, 22% of peak demand.',
+        go: 'planning', label: 'Planning', ico: 'i-gauge' },
+      { t: 'Hours in the series', v: fmt(de.length, 0), u: 'h',
+        d: 'One full year, hour by hour, and how to read it.',
+        go: 'method', label: 'Method', ico: 'i-table-2' }
     ];
 
     host.innerHTML = items.map(function (k) {
