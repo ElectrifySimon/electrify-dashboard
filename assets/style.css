@@ -472,3 +472,12 @@ body{
   .top-actions .cta{gap:0}
   .top-actions .cta > .cta-t{display:none !important; width:0; height:0; overflow:hidden}
 }
+
+/* phone header: actions on their own row, title gets full width */
+@media (max-width:900px){
+  .topbar{flex-wrap:wrap; row-gap:10px; column-gap:0}
+  .top-actions{order:-1; width:100%; justify-content:flex-end; margin-left:0}
+  .crumbs{width:100%; flex:1 1 100%}
+  .crumbs h1{font-size:18px; line-height:1.22; max-width:26ch}
+  .crumbs .kicker{font-size:10px}
+}
