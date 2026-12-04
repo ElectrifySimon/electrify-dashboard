@@ -455,3 +455,15 @@ body{
   .cta .ic{width:16px; height:16px}
   .crumbs h1{font-size:17px}
 }
+
+/* phone toolbar: actions pinned right, icons optically centred */
+@media (max-width:900px){
+  .topbar{flex-wrap:nowrap; align-items:flex-start; gap:12px}
+  .crumbs{flex:1 1 auto; min-width:0}
+  .top-actions{margin-left:auto; flex:0 0 auto; justify-content:flex-end; align-items:center}
+  .top-actions button{padding:0; line-height:0; display:inline-flex; align-items:center; justify-content:center}
+  .top-actions button > span{display:inline-flex; align-items:center; justify-content:center; line-height:0}
+  .top-actions button svg,.top-actions button .ic{display:block; margin:0; width:16px; height:16px}
+  .cta .cta-t{display:none !important}
+  .cta{font-size:0}
+}
