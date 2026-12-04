@@ -10,7 +10,11 @@
 
   function build() {
     items = [];
+    var seen = {};
     document.querySelectorAll('.tab').forEach(function (b) {
+      var sc = b.getAttribute('data-screen');
+      if (seen[sc]) return;
+      seen[sc] = 1;
       items.push({
         label: b.textContent.trim(),
         kind: 'view',
