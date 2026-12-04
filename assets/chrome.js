@@ -171,6 +171,7 @@
       if (btn) btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
       if (window.__contour) window.__contour.redraw();
       try { localStorage.setItem('pla-theme', mode); } catch (e) {}
+      window.dispatchEvent(new CustomEvent('themechange', { detail: mode }));
       window.dispatchEvent(new Event('resize'));
     }
     var saved = null;

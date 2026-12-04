@@ -4,6 +4,12 @@
   var PALETTE = ['#0073a7', '#f3913a', '#fdc428', '#90d7c8', '#d35079', '#95c11f',
                  '#976e46', '#64748b', '#0ea5e9', '#8b5cf6', '#ef4444', '#14b8a6'];
   var INK = '#0f172a', MUTED = '#64748b', LINE = '#e2e8f0', AXIS = '#cbd5e1';
+  function readTokens() {
+    var cs = getComputedStyle(document.documentElement);
+    function t(n, fb) { var v = (cs.getPropertyValue(n) || '').trim(); return v || fb; }
+    INK = t('--ink', INK); MUTED = t('--muted', MUTED); LINE = t('--line', LINE); AXIS = t('--line', AXIS);
+  }
+  readTokens();
   var CITATION = 'IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi';
 
   var META = {
@@ -436,6 +442,13 @@
     if (params.sector && SECTORS[params.sector]) currentSector = params.sector;
     show(start);
 
+    window.addEventListener('themechange', function () {
+      readTokens();
+      Object.keys(instances).forEach(function (id) {
+        var o = build(keysById[id]);
+        if (o) instances[id].setOption(o, true);
+      });
+    });
     window.addEventListener('resize', function () {
       Object.keys(instances).forEach(function (id) { instances[id].resize(); });
       if (narrow() !== lastNarrow) {
