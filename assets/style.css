@@ -447,3 +447,11 @@ body{
   .top-actions .cmdk{width:40px; min-width:40px; max-width:40px; flex:0 0 40px}
   .top-actions .themebtn{height:40px; min-height:40px; flex:0 0 40px}
 }
+
+@media (max-width:900px){
+  .brand-m{display:none !important}
+  .cta{font-size:0; letter-spacing:0}
+  .cta .cta-t{display:none !important}
+  .cta .ic{width:16px; height:16px}
+  .crumbs h1{font-size:17px}
+}
