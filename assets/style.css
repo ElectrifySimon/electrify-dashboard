@@ -467,3 +467,8 @@ body{
   .cta .cta-t{display:none !important}
   .cta{font-size:0}
 }
+
+@media (max-width:900px){
+  .top-actions .cta{gap:0}
+  .top-actions .cta > .cta-t{display:none !important; width:0; height:0; overflow:hidden}
+}
