@@ -359,7 +359,7 @@ body{
 }
 
 @media (max-width:760px){
-  .sidenav{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
+  .sidenav{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}
   .cmdk{width:42px; padding:0; justify-content:center}
   .themebtn{width:42px; padding:0; justify-content:center}
   .cta{padding:0 13px}
