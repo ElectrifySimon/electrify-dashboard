@@ -145,8 +145,14 @@ def build_template() -> Path:
 
 
 def main() -> None:
-    phrase = check_passphrase()
     seed_plain()
+    if os.environ.get("PLA_GATE", "0") != "1":
+        shutil.copy(PLAIN, HERE / "index.html")
+        (HERE / ".nojekyll").write_text("")
+        print("open:", (HERE / "index.html").stat().st_size, "bytes")
+        return
+
+    phrase = check_passphrase()
     tpl = build_template()
 
     work = HERE / "_build"
