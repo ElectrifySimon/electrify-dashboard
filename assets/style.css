@@ -365,3 +365,29 @@ body{
   .cta{padding:0 13px}
   .top-actions{justify-content:flex-start}
 }
+
+/* ===== phone: header first, views below it, search collapses to a top sheet ===== */
+.sidenav-m{display:none}
+@media (max-width:900px){
+  .side{display:none}
+  .work{padding-top:16px}
+  .sidenav-m{display:grid; grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); gap:6px; margin:0 0 16px}
+  .sidenav-m .rail-item{display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+    gap:5px; min-height:52px; padding:8px 9px; border:0; border-radius:9px; background:#F4F3EE;
+    color:#3A3A33; font:inherit; font-size:11.5px; line-height:1.1; cursor:pointer}
+  .sidenav-m .rail-item .ic{width:15px;height:15px;color:#8C8A80}
+  .sidenav-m .rail-item.is-active{background:#E7E6DE; color:#14140F; font-weight:600; box-shadow:inset 0 0 0 1px #D8D6CB}
+  .sidenav-m .rail-item.is-active .ic{color:#14140F}
+  .pal-sheet{margin:0 auto; width:100%; max-width:100%; border-radius:0 0 14px 14px; top:0}
+  .pal{top:0}
+  .pal-in{padding:12px 14px}
+  .pal-in input{font-size:15px}
+  .pal-list{max-height:64vh}
+}
+
+.brand-m{display:none}
+@media (max-width:900px){
+  .brand-m{display:flex; align-items:center; gap:9px; text-decoration:none; color:#14140F; margin:0 0 12px}
+  .brand-m .mark{width:24px;height:24px;border-radius:7px;background:#14140F;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700}
+  .brand-m .brand-name{font-size:13.5px;font-weight:650;letter-spacing:-.01em}
+}
