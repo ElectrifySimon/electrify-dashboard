@@ -420,3 +420,12 @@ body{
 [data-theme="dark"] .side-foot,[data-theme="dark"] .sidebtn{color:#8FA1BA}
 [data-theme="dark"] .sidebtn:hover{background:var(--tile); color:#EEF3FA}
 [data-theme="dark"] table.matrix th,[data-theme="dark"] table.matrix td{border-color:var(--hair); color:#C9D6E8}
+
+[data-theme="dark"] .shell{background:var(--bg)}
+[data-theme="dark"] .pal{background:rgba(17,28,44,.97); border-color:var(--hair); box-shadow:0 24px 60px rgba(0,0,0,.55)}
+[data-theme="dark"] .pal-back{background:rgba(3,7,13,.62)}
+[data-theme="dark"] .cmdk kbd{background:#1B2740; color:#AFC0D6; border-color:var(--hair)}
+[data-theme="dark"] .work .panel .cite{color:#98AAC2}
+[data-theme="dark"] .work .panel .src,[data-theme="dark"] .chart-src{color:#98AAC2}
+[data-theme="dark"] .table-wrap,[data-theme="dark"] table{background:transparent}
+[data-theme="dark"] .matrix td,[data-theme="dark"] .matrix th{background:transparent; color:#D5E0EF}
