@@ -211,7 +211,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    contourField();
+    /* contour field removed: static background only */
     kpis();
     theme();
     download();
