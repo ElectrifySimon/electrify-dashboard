@@ -288,10 +288,13 @@
   }
 
   var instances = {};
+  var keysById = {};
+  var lastNarrow = narrow();
 
   function mount(id, key) {
     var el = document.getElementById(id);
     if (!el || !window.echarts) return null;
+    keysById[id] = key;
     if (instances[id]) { instances[id].resize(); return instances[id]; }
     var inst = echarts.init(el, null, { renderer: 'canvas' });
     var opt = build(key);
@@ -435,6 +438,13 @@
 
     window.addEventListener('resize', function () {
       Object.keys(instances).forEach(function (id) { instances[id].resize(); });
+      if (narrow() !== lastNarrow) {
+        lastNarrow = narrow();
+        Object.keys(instances).forEach(function (id) {
+          var o = build(keysById[id]);
+          if (o) instances[id].setOption(o, true);
+        });
+      }
     });
   });
 })();
