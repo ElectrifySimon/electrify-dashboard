@@ -429,3 +429,16 @@ body{
 [data-theme="dark"] .work .panel .src,[data-theme="dark"] .chart-src{color:#98AAC2}
 [data-theme="dark"] .table-wrap,[data-theme="dark"] table{background:transparent}
 [data-theme="dark"] .matrix td,[data-theme="dark"] .matrix th{background:transparent; color:#D5E0EF}
+
+/* ===== phone toolbar: three square icon buttons, quiet divider ===== */
+@media (max-width:900px){
+  .top-actions{gap:8px; flex-wrap:nowrap}
+  .cmdk,.themebtn,.cta{width:40px; height:40px; min-width:40px; padding:0; border-radius:10px;
+    display:inline-flex; align-items:center; justify-content:center}
+  .cmdk .ic,.themebtn .ic,.cta .ic{width:16px; height:16px; flex:0 0 auto}
+  .cta .cta-t{display:none}
+  .cmdk kbd{display:none}
+  .topbar{border-bottom-color:transparent; padding-bottom:4px; margin-bottom:6px}
+}
+[data-theme="dark"] .topbar{border-bottom-color:rgba(255,255,255,.05)}
+[data-theme="dark"] .cmdk,[data-theme="dark"] .themebtn{background:#141F31; border-color:#22304A}
