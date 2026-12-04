@@ -484,4 +484,4 @@ body{
 @media (max-width:900px){ .sidenav-m .rail-item:last-child{grid-column:span 2} }
 
 /* theme toggle and data download live outside the toolbar now */
-.top-actions .themebtn, .top-actions .cta{display:none !important}
+.top-actions .cta{display:none !important}
