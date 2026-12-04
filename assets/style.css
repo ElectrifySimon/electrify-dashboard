@@ -481,3 +481,4 @@ body{
   .crumbs h1{font-size:18px; line-height:1.22; max-width:26ch}
   .crumbs .kicker{font-size:10px}
 }
+@media (max-width:900px){ .sidenav-m .rail-item:last-child{grid-column:span 2} }
