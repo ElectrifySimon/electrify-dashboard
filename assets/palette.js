@@ -24,7 +24,6 @@
     });
     items.push({ label: 'Download every series as JSON', kind: 'action', icon: '#i-download', run: function () { var d = document.getElementById('dl'); if (d) d.click(); } });
     items.push({ label: 'Back to the report', kind: 'action', icon: '#i-arrow-left', run: function () { window.location.href = 'https://electrifysimon.github.io/electrify-planning/'; } });
-    items.push({ label: 'Switch theme', kind: 'action', icon: '#i-moon', run: function () { var t = document.getElementById('theme'); if (t) t.click(); } });
   }
 
   function render() {
