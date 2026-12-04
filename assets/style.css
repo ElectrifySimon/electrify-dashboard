@@ -442,3 +442,8 @@ body{
 }
 [data-theme="dark"] .topbar{border-bottom-color:rgba(255,255,255,.05)}
 [data-theme="dark"] .cmdk,[data-theme="dark"] .themebtn{background:#141F31; border-color:#22304A}
+
+@media (max-width:900px){
+  .top-actions .cmdk{width:40px; min-width:40px; max-width:40px; flex:0 0 40px}
+  .top-actions .themebtn{height:40px; min-height:40px; flex:0 0 40px}
+}
