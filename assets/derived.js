@@ -202,7 +202,7 @@
       xAxis: Object.assign(base().xAxis, { data: cats, axisLabel: { color: MUTED, fontSize: 10.5, interval: 3 } }),
       yAxis: Object.assign(base().yAxis, { max: 100 }),
       series: out,
-      grid: Object.assign(base().grid, { bottom: 66 }),
+      grid: Object.assign(base().grid, { bottom: 76 }),
       legend: { bottom: 2, icon: 'roundRect', itemWidth: 10, itemHeight: 10, itemGap: 10,
         itemStyle: { borderWidth: 0 }, textStyle: { color: MUTED, fontSize: 10.5, padding: [0, 6, 0, 0] } }
     });
