@@ -496,3 +496,11 @@ body{
   .crumbs{width:auto; flex:1 1 auto; min-width:0}
   .crumbs h1{max-width:23ch}
 }
+
+.site-foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  max-width:1180px; margin:40px auto 0; padding:18px 24px 40px; border-top:1px solid #E8E6DF;
+  font-size:12px; color:#8C8A80}
+.site-foot a{color:inherit; text-decoration:underline; text-underline-offset:2px}
+.site-foot a:hover{color:#0073AB}
+[data-theme="dark"] .site-foot{border-top-color:rgba(255,255,255,.07); color:#8FA1BA}
+[data-theme="dark"] .site-foot a:hover{color:#6FB4D8}
