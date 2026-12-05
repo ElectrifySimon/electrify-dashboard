@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=27">
+<link rel="stylesheet" href="assets/style.css?v=28">
 </head>
 <body>
 <div id="grain" aria-hidden="true"></div>
@@ -329,7 +329,8 @@
   <div class="pal-sheet" role="dialog" aria-modal="true" aria-label="Command palette">
     <div class="pal-in">
       <svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg>
-      <input id="pal-q" type="text" placeholder="Jump to a view or run an action" autocomplete="off" spellcheck="false">
+      <label class="sr-only" for="pal-q">Search views and actions</label>
+      <input id="pal-q" type="text" placeholder="Jump to a view or run an action" aria-label="Search views and actions" autocomplete="off" spellcheck="false">
     </div>
     <ul class="pal-list" id="pal-list"></ul>
     <div class="pal-foot"><span>&#8593;&#8595; move</span><span>&#8629; open</span><span>Esc close</span></div>
@@ -337,13 +338,13 @@
 </div>
 
 <script src="assets/echarts.min.js"></script>
-<script src="assets/data.js?v=27"></script>
-<script src="assets/avril_extra.js?v=27"></script>
-<script src="assets/chrome.js?v=27"></script>
-<script src="assets/app.js?v=27"></script>
-<script src="assets/derived.js?v=27"></script>
-<script src="assets/charts2.js?v=27"></script>
-<script src="assets/palette.js?v=27"></script>
+<script src="assets/data.js?v=28"></script>
+<script src="assets/avril_extra.js?v=28"></script>
+<script src="assets/chrome.js?v=28"></script>
+<script src="assets/app.js?v=28"></script>
+<script src="assets/derived.js?v=28"></script>
+<script src="assets/charts2.js?v=28"></script>
+<script src="assets/palette.js?v=28"></script>
 <script src="assets/mount.js"></script>
 </body>
 </html>
