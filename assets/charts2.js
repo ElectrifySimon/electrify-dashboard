@@ -1,7 +1,7 @@
 /* Charts built from the workbook sheets added after the first build. */
 (function () {
   var X = window.AVRIL_EXTRA || {};
-  var ACC = '#0073a7', ACC2 = '#f3913a', ACC3 = '#95c11f', INK = '#0f172a', MUTED = '#64748b';
+  var ACC = '#0073AB', ACC2 = '#EE8700', ACC3 = '#86BC25', INK = '#0f172a', MUTED = '#64748b';
   var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   var instances = {};
 
@@ -71,7 +71,7 @@
         { name: 'Agriculture', type: 'line', stack: 'load', data: agri, symbol: 'none', smooth: .15,
           lineStyle: { width: 1, color: ACC2 }, areaStyle: { color: 'rgba(243,145,58,.55)' } },
         { name: 'Other industry', type: 'line', stack: 'load', data: other, symbol: 'none', smooth: .15,
-          lineStyle: { width: 1, color: '#90d7c8' }, areaStyle: { color: 'rgba(144,215,200,.6)' } },
+          lineStyle: { width: 1, color: '#009870' }, areaStyle: { color: 'rgba(144,215,200,.6)' } },
         ln('Total', total, INK, { lineStyle: { width: 1.8, color: INK, type: 'dashed' } })
       ],
       legend: legend()
@@ -84,7 +84,7 @@
       cats.push((i + 1) + 'h');
       for (var c = 0; c < cols.length; c++) data[c].push(r[c + 1]);
     });
-    var colors = [ACC, ACC2, ACC3, '#d35079', '#90d7c8', '#94a3b8'];
+    var colors = [ACC, ACC2, ACC3, '#B03218', '#009870', '#94a3b8'];
     return base({
       xAxis: Object.assign(base().xAxis, { data: cats, axisLabel: { color: MUTED, fontSize: 10.5, interval: 3, showMaxLabel: true } }),
       yAxis: Object.assign(base().yAxis, { min: 0.3, max: 1 }),
@@ -120,7 +120,7 @@
       series.forEach(function (s) { s.vals.push(n(r[s.idx]) ? r[s.idx] : 0); });
       rate.push(n(r[8]) ? r1(r[8] * 100) : null);
     });
-    var colors = ['#5b6b80', '#f3913a', '#d35079', '#95c11f', '#c9a227', '#0073a7', '#90d7c8'];
+    var colors = ['#58585A', '#EE8700', '#B03218', '#86BC25', '#95ADC9', '#0073AB', '#009870'];
     var bars = series.map(function (s, i) {
       return { name: s.name, type: 'bar', stack: 'fuel', data: s.vals,
         itemStyle: { color: colors[i], borderWidth: 0 } };
@@ -222,7 +222,7 @@
       cats.push(String(r[0]).slice(0, 5));
       for (var c = 0; c < cols.length; c++) data[c].push(r[c + 1]);
     });
-    var colors = [ACC, ACC2, ACC3, '#d35079', '#90d7c8'];
+    var colors = [ACC, ACC2, ACC3, '#B03218', '#009870'];
     return base({
       xAxis: Object.assign(base().xAxis, { data: cats, axisLabel: { color: MUTED, fontSize: 10.5, interval: 3, showMaxLabel: true } }),
       yAxis: Object.assign(base().yAxis, { name: 'index', nameTextStyle: { color: MUTED, fontSize: 10 } }),
