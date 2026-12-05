@@ -203,7 +203,7 @@
       yAxis: Object.assign(base().yAxis, { max: 100 }),
       series: out,
       grid: Object.assign(base().grid, { bottom: 46 }),
-      legend: { bottom: 4, left: 'center', icon: 'roundRect', itemWidth: 8, itemHeight: 8, itemGap: 8,
+      legend: { bottom: 4, left: 'center', width: '96%', icon: 'roundRect', itemWidth: 8, itemHeight: 8, itemGap: 8,
         itemStyle: { borderWidth: 0 }, textStyle: { color: MUTED, fontSize: 10 } }
     });
   }
