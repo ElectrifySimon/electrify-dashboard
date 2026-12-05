@@ -2,7 +2,7 @@
    no number in this file is typed by hand except axis labels. */
 (function () {
   var D = window.PLA_DATA || {};
-  var ACC = '#0073a7', ACC2 = '#f3913a', INK = '#0f172a', MUTED = '#64748b',
+  var ACC = '#0073AB', ACC2 = '#EE8700', INK = '#0f172a', MUTED = '#64748b',
       GRID = '#eef2f7', LINE = '#dfe6ef';
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var instances = {};
@@ -85,7 +85,7 @@
         axisLine: { show: false }, axisLabel: { color: MUTED, fontSize: 10.5 } },
       visualMap: { min: 45, max: 70, calculable: false, orient: 'vertical', right: 4, top: 'center',
         itemWidth: 10, itemHeight: 120, textStyle: { color: MUTED, fontSize: 10 },
-        inRange: { color: ['#eaf3fa', '#b6d7ea', '#67a9cd', '#0073a7'] } },
+        inRange: { color: ['#eaf3fa', '#b6d7ea', '#67a9cd', '#0073AB'] } },
       series: [{ type: 'heatmap', data: data, itemStyle: { borderColor: '#fff', borderWidth: 1 },
         emphasis: { itemStyle: { borderColor: INK, borderWidth: 1 } } }]
     };
@@ -151,7 +151,7 @@
     });
     var hours = [];
     for (var h = 0; h < 24; h++) hours.push(h + ':00');
-    var colors = { Winter: ACC, Summer: ACC2, Spring: '#90d7c8', Autumn: '#d35079' };
+    var colors = { Winter: ACC, Summer: ACC2, Spring: '#86BC25', Autumn: '#B03218' };
     var series = order.map(function (s) {
       var arr = [];
       for (var h = 0; h < 24; h++) arr.push(Math.round(mean((seasons[s] || {})[h] || []) || 0));
@@ -192,7 +192,7 @@
       cats.push(r[0] + ':00');
       series.forEach(function (s) { s.vals.push(isNum(r[s.idx]) ? r[s.idx] : null); });
     });
-    var colors = [ACC, ACC2, '#95c11f', '#d35079', '#90d7c8', '#94a3b8'];
+    var colors = [ACC, ACC2, '#439ED8', '#B03218', '#86BC25', '#94a3b8'];
     var out = series.map(function (s, i) {
       var mx = Math.max.apply(null, s.vals.filter(isNum));
       return lineSeries(s.name, s.vals.map(function (v) { return isNum(v) ? r1(v / mx * 100) : null; }), colors[i],
