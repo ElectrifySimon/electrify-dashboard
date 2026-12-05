@@ -1,12 +1,12 @@
 /* Credits page. Self-contained: it does not depend on the host page's stylesheet,
    so the same file can be copied into any report site unchanged. */
 :root{
-  --paper:#F7F5F0; --surface:#FFFFFF; --ink:#14140F; --ink-2:#3A3A33; --muted:#8C8A80;
+  --paper:#F7F5F0; --surface:#FFFFFF; --ink:#14140F; --ink-2:#3A3A33; --muted:#6F6C63;
   --rule:#E4E0DD; --blue:#0073AB; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   --sans:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#111110; --surface:#191917; --ink:#F2F0EA; --ink-2:#C9C6BC; --muted:#8E8B82;
+  :root{--paper:#111110; --surface:#191917; --ink:#F2F0EA; --ink-2:#C9C6BC; --muted:#A6A39B;
         --rule:#2A2A26; --blue:#6FB4D8;}
 }
 *{box-sizing:border-box}
@@ -18,14 +18,14 @@ body{background:var(--paper); color:var(--ink); font:16px/1.62 var(--sans);
       letter-spacing:.02em; color:var(--muted); text-decoration:none}
 .back:hover{color:var(--blue)}
 h1{margin:28px 0 6px; font-size:34px; line-height:1.14; letter-spacing:-.02em; font-weight:700}
-.lede{margin:0 0 40px; font-size:16.5px; color:var(--ink-2); max-width:56ch}
+.lede{margin:0 0 30px; font-size:16.5px; color:var(--ink-2); max-width:56ch}
 section{padding:22px 0; border-top:1px solid var(--rule)}
 section:first-of-type{border-top:0}
 h2{margin:0 0 10px; font-size:11px; font-weight:700; letter-spacing:.11em;
    text-transform:uppercase; color:var(--muted)}
 p{margin:0 0 10px; max-width:60ch}
 p:last-child{margin-bottom:0}
-dl{margin:0; display:grid; grid-template-columns:170px 1fr; gap:6px 18px}
+dl{margin:0; display:grid; grid-template-columns:186px 1fr; gap:8px 22px}
 dt{color:var(--muted); font-size:13.5px}
 dd{margin:0; font-size:14.5px}
 a{color:var(--blue); text-decoration:none; border-bottom:1px solid color-mix(in srgb,var(--blue) 30%,transparent)}
@@ -42,6 +42,10 @@ code{font:12.5px/1.5 var(--mono); background:var(--surface); border:1px solid va
 }
 
 [data-theme="dark"]{
-  --paper:#111110; --surface:#191917; --ink:#F2F0EA; --ink-2:#C9C6BC; --muted:#8E8B82;
+  --paper:#111110; --surface:#191917; --ink:#F2F0EA; --ink-2:#C9C6BC; --muted:#A6A39B;
   --rule:#2A2A26; --blue:#6FB4D8;
 }
+
+.faces{margin:8px 0 12px; padding-left:20px; display:grid; gap:4px}
+.faces li{font-size:14.5px; color:var(--ink-2)}
+.faces strong{color:var(--ink)}
