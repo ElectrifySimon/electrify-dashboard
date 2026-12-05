@@ -49,3 +49,5 @@ code{font:12.5px/1.5 var(--mono); background:var(--surface); border:1px solid va
 .faces{margin:8px 0 12px; padding-left:20px; display:grid; gap:4px}
 .faces li{font-size:14.5px; color:var(--ink-2)}
 .faces strong{color:var(--ink)}
+
+.facts{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:16px 18px}
