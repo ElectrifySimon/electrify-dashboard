@@ -488,3 +488,11 @@ body{
 
 /* theme toggle and data download live outside the toolbar now */
 .top-actions .cta{display:none !important}
+
+/* Phone and tablet: the title holds the top-left corner, actions sit to its right. */
+@media (max-width:900px){
+  .topbar{flex-wrap:nowrap; align-items:flex-start; row-gap:0}
+  .top-actions{order:0; width:auto; margin-left:auto; flex:0 0 auto; justify-content:flex-end}
+  .crumbs{width:auto; flex:1 1 auto; min-width:0}
+  .crumbs h1{max-width:23ch}
+}
