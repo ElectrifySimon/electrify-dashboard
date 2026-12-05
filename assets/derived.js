@@ -85,7 +85,7 @@
         axisLine: { show: false }, axisLabel: { color: MUTED, fontSize: 10.5 } },
       visualMap: { min: 45, max: 70, calculable: false, orient: 'vertical', right: 4, top: 'center',
         itemWidth: 10, itemHeight: 120, textStyle: { color: MUTED, fontSize: 10 },
-        inRange: { color: ['#eaf3fa', '#b6d7ea', '#67a9cd', '#0073AB'] } },
+        inRange: { color: ['#EFF2F5', '#C8D3E1', '#95ADC9', '#6F96BC', '#0073AB'] } },
       series: [{ type: 'heatmap', data: data, itemStyle: { borderColor: '#fff', borderWidth: 1 },
         emphasis: { itemStyle: { borderColor: INK, borderWidth: 1 } } }]
     };
