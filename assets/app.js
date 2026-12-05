@@ -1,7 +1,7 @@
 /* Dashboard: rail routing, sector filter, ECharts panels, exports. */
 (function () {
   var D = window.PLA_DATA || {};
-  var PALETTE = ['#0073a7', '#f3913a', '#fdc428', '#90d7c8', '#d35079', '#95c11f',
+  var PALETTE = ['#0073AB', '#EE8700', '#F4B700', '#009870', '#B03218', '#86BC25',
                  '#976e46', '#64748b', '#0ea5e9', '#8b5cf6', '#ef4444', '#14b8a6'];
   var INK = '#0f172a', MUTED = '#64748b', LINE = '#e2e8f0', AXIS = '#cbd5e1';
   function readTokens() {
@@ -194,7 +194,7 @@
       series.push(line('Demand', rows.map(function (r) { return r[10]; }), 10,
         { color: '#0f172a', lineStyle: { width: 2, type: 'dashed', color: '#0f172a' } }));
       series.push(line('Residual demand', rows.map(function (r) { return r[11]; }), 11,
-        { color: '#b91c1c', lineStyle: { width: 2.4, color: '#b91c1c' } }));
+        { color: '#B03218', lineStyle: { width: 2.4, color: '#B03218' } }));
       o.series = series;
     }
 

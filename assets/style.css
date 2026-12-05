@@ -2,10 +2,10 @@
 :root[data-theme="light"]{
   color-scheme:light;
   --bg:#f5f7fa; --surface:#ffffff; --surface2:#eef2f7; --line:#dbe3ec;
-  --ink:#0f172a; --muted:#5b6b80;
+  --ink:#0f172a; --muted:#58585A;
   --accent:#0073ab; --accent-fill:#0073ab; --accent-ink:#ffffff;
-  --accent2:#f3913a;
-  --warn:#8a5b00; --bad:#b91c1c;
+  --accent2:#EE8700;
+  --warn:#7C5521; --bad:#B03218;
   --hi:rgba(255,255,255,.92); --wash-top:rgba(255,255,255,.7);
   --e1:inset 0 1px 0 var(--hi),0 1px 2px rgba(16,24,32,.07);
   --e2:inset 0 1px 0 var(--hi),0 2px 4px rgba(16,24,32,.05),0 14px 34px rgba(16,24,32,.09);
