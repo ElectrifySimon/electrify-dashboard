@@ -1,19 +1,29 @@
 # Third party notices
 
-This site is built on the following open source components. Full licence texts
-are in `LICENSES/`.
+Third-party components used by this site, with the notices each licence requires.
+Full licence texts are in `LICENSES/`.
 
-## Charts
+## Apache ECharts 6.1.0
 
-- **Apache ECharts 6.1.0**, Apache License 2.0, Copyright The Apache Software
-  Foundation. Vendored unmodified at `assets/echarts.min.js`; the upstream
-  notice is retained at the head of that file.
+Apache License 2.0. Vendored unmodified at `assets/echarts.min.js`.
+Licence: `LICENSES/Apache-2.0.txt`.
+The NOTICE file required by section 4(d) is reproduced at `NOTICE` and here:
+
+```
+Apache ECharts
+Copyright 2017-2026 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (https://www.apache.org/).
+```
 
 ## Typefaces
 
-- **Figtree** (400, 500, 600, 700, 800, italic 400). Copyright 2022 The Figtree Project Authors. SIL Open Font License 1.1. Served from Google Fonts, no font file is redistributed here.
+- **Figtree** (400, 500, 600, 700, 800 and italic 400). Copyright 2022 The Figtree
+  Project Authors. SIL Open Font License 1.1. Loaded at runtime from Google Fonts;
+  no font file is redistributed with this repository.
 
-## Notes
+## Scope
 
-No component in this repository has been modified. The site's own code, text
-and figures are © IRENA unless stated otherwise.
+No third-party component in this repository has been modified. The site's own
+code, text and figures are the publisher's.
