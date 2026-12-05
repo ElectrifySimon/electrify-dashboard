@@ -186,7 +186,7 @@
 
   /* ---------------------------------------------------------- fig23 normal */
   function fig23Normal() {
-    var cols = ['Iron and steel', 'Chemicals', 'Cement', 'Paper', 'Aluminium', 'Other'];
+    var cols = ['Steel', 'Chemicals', 'Cement', 'Paper', 'Aluminium', 'Other'];
     var rows = D.fig23.rows, cats = [], series = cols.map(function (c, i) { return { name: c, idx: i + 1, vals: [] }; });
     rows.forEach(function (r) {
       cats.push(r[0] + ':00');
@@ -202,9 +202,9 @@
       xAxis: Object.assign(base().xAxis, { data: cats, axisLabel: { color: MUTED, fontSize: 10.5, interval: 3 } }),
       yAxis: Object.assign(base().yAxis, { max: 100 }),
       series: out,
-      grid: Object.assign(base().grid, { bottom: 76 }),
-      legend: { bottom: 2, icon: 'roundRect', itemWidth: 10, itemHeight: 10, itemGap: 10,
-        itemStyle: { borderWidth: 0 }, textStyle: { color: MUTED, fontSize: 10.5, padding: [0, 6, 0, 0] } }
+      grid: Object.assign(base().grid, { bottom: 46 }),
+      legend: { bottom: 4, left: 'center', icon: 'roundRect', itemWidth: 8, itemHeight: 8, itemGap: 8,
+        itemStyle: { borderWidth: 0 }, textStyle: { color: MUTED, fontSize: 10 } }
     });
   }
 
