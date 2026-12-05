@@ -1,0 +1,47 @@
+/* Credits page. Self-contained: it does not depend on the host page's stylesheet,
+   so the same file can be copied into any report site unchanged. */
+:root{
+  --paper:#F7F5F0; --surface:#FFFFFF; --ink:#14140F; --ink-2:#3A3A33; --muted:#8C8A80;
+  --rule:#E4E0DD; --blue:#0073AB; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#111110; --surface:#191917; --ink:#F2F0EA; --ink-2:#C9C6BC; --muted:#8E8B82;
+        --rule:#2A2A26; --blue:#6FB4D8;}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper); color:var(--ink); font:16px/1.62 var(--sans);
+     -webkit-font-smoothing:antialiased}
+.wrap{max-width:760px; margin:0 auto; padding:56px 28px 96px}
+.back{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600;
+      letter-spacing:.02em; color:var(--muted); text-decoration:none}
+.back:hover{color:var(--blue)}
+h1{margin:28px 0 6px; font-size:34px; line-height:1.14; letter-spacing:-.02em; font-weight:700}
+.lede{margin:0 0 40px; font-size:16.5px; color:var(--ink-2); max-width:56ch}
+section{padding:22px 0; border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0}
+h2{margin:0 0 10px; font-size:11px; font-weight:700; letter-spacing:.11em;
+   text-transform:uppercase; color:var(--muted)}
+p{margin:0 0 10px; max-width:60ch}
+p:last-child{margin-bottom:0}
+dl{margin:0; display:grid; grid-template-columns:170px 1fr; gap:6px 18px}
+dt{color:var(--muted); font-size:13.5px}
+dd{margin:0; font-size:14.5px}
+a{color:var(--blue); text-decoration:none; border-bottom:1px solid color-mix(in srgb,var(--blue) 30%,transparent)}
+a:hover{border-bottom-color:var(--blue)}
+code{font:12.5px/1.5 var(--mono); background:var(--surface); border:1px solid var(--rule);
+     border-radius:4px; padding:1px 5px}
+.foot{margin-top:44px; padding-top:18px; border-top:1px solid var(--rule);
+      font-size:12px; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+@media (max-width:560px){
+  .wrap{padding:36px 20px 64px}
+  h1{font-size:26px}
+  dl{grid-template-columns:1fr; gap:2px}
+  dt{margin-top:8px}
+}
+
+[data-theme="dark"]{
+  --paper:#111110; --surface:#191917; --ink:#F2F0EA; --ink-2:#C9C6BC; --muted:#8E8B82;
+  --rule:#2A2A26; --blue:#6FB4D8;
+}
