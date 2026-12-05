@@ -10,6 +10,9 @@
   function init(id) {
     var el = document.getElementById(id);
     if (!el || !window.echarts) return;
+    // A chart built inside a hidden screen lays out its legend against zero width and
+    // never recovers. Build it when its screen is first shown instead.
+    if (!el.offsetParent) return;
     if (!instances[id]) {
       instances[id] = window.echarts.init(el, null, { renderer: 'canvas' });
       instances[id].setOption(BUILDS[id]());
