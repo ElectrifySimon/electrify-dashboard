@@ -108,7 +108,7 @@
     }
     return base({
       xAxis: Object.assign(base().xAxis, { data: hours, axisLabel: { color: MUTED, fontSize: 10.5, interval: 3 } }),
-      yAxis: Object.assign(base().yAxis, { min: 35 }),
+      yAxis: Object.assign(base().yAxis, { min: 30, max: 80, interval: 10 }),
       series: [
         lineSeries('Monday to Friday', a, ACC),
         lineSeries('Saturday and Sunday', b, ACC2, { areaStyle: { color: 'rgba(243,145,58,.08)' } })
