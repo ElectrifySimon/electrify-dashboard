@@ -62,3 +62,7 @@ body { background: var(--bg); color: var(--ink); font-family: Figtree, system-ui
 /* report section claim: the report heading for this screen, one line */
 .flow-claim { margin: 2px 0 12px; font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--ink); max-width: 96ch; letter-spacing: -.01em; }
 @media (max-width: 720px) { .flow-claim { font-size: 13px; } }
+
+/* the KPI row sits inside the header: the section wrapper must not re-grid it */
+.dbar .kpis { display: block; margin: 0; }
+.dbar .kpis .dkpi { display: grid; }
