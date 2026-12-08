@@ -14,23 +14,23 @@
 
   var META = {
     fig1: {
-      head: 'Winter sets the average and July sets the record, so a system sized for the coldest month still meets an 81 GW afternoon in summer.',
+      head: 'Hourly demand profile for Germany across 2024, with the seasonal swing and the summer peak both visible.',
       unit: 'Hourly electricity demand (GW), Germany, 2024.', fig: 'Figure 1'
     },
     fig2: {
-      head: 'A single week in June moves 36 GW, so the annual average hides the range a system has to cover.',
+      head: 'Demand profile for a representative summer week in June 2024 in Germany.',
       unit: 'Hourly electricity demand (GW), one week in June 2024.', fig: 'Figure 2'
     },
     fig3ldc: {
-      head: 'Wind and solar cut residual demand to 1.7 GW at their best hour, and for 99% of the year the system still serves more than 10 GW.',
+      head: 'Load duration curve and residual load duration curve for Germany in 2024.',
       unit: 'Load and residual load duration curves (GW), Germany, 2024, hours sorted by rarity.', fig: 'Figure 3'
     },
     fig4: {
-      head: 'Residual demand nearly triples between late morning and eight in the evening, a 246 GW climb the system has to cover in nine hours.',
+      head: 'Residual demand in California on 21 June 2024, the duck curve of solar PV integration.',
       unit: 'Generation by source and residual demand (GW), California, 21 June 2024.', fig: 'Figure 4'
     },
     fig5: {
-      head: 'Vehicles and electric heating carry most of the 164 GW the EU-27 can flex upward in 2030, which is 22% of peak demand.',
+      head: 'Available upward and downward flexibility by technology, EU-27, 2030.',
       unit: 'Flexible power by technology (GW), EU-27, 2030.', fig: 'Figure 5'
     },
     fig13: {
@@ -122,28 +122,42 @@
     var rows = c.rows;
 
     if (key === 'fig1') {
-      var dd = [], vv = [];
-      rows.forEach(function (r) { dd.push(r[0]); vv.push(r[1]); });
-      var step = 1460;
-      if (narrow()) {
-        var dv = [], dd2 = [];
-        for (var i = 0; i < vv.length; i += 24) {
-          var chunk = vv.slice(i, i + 24).filter(function (v) { return typeof v === 'number'; });
-          if (!chunk.length) continue;
-          dv.push(+(chunk.reduce(function (a, b) { return a + b; }, 0) / chunk.length).toFixed(1));
-          dd2.push(dd[i]);
-        }
-        vv = dv; dd = dd2; step = 61;
-      }
+      var byDay = {}, order = [];
+      rows.forEach(function (r) {
+        var v = r[1];
+        if (typeof v !== 'number') return;
+        var d = String(r[0]).slice(0, 10);
+        if (!byDay[d]) { byDay[d] = { mn: v, mx: v, sum: 0, n: 0 }; order.push(d); }
+        var g = byDay[d];
+        if (v < g.mn) g.mn = v;
+        if (v > g.mx) g.mx = v;
+        g.sum += v; g.n += 1;
+      });
+      var dd = order, lo = [], span = [], av = [];
+      order.forEach(function (d) {
+        var g = byDay[d];
+        lo.push(+g.mn.toFixed(1));
+        span.push(+(g.mx - g.mn).toFixed(1));
+        av.push(+(g.sum / g.n).toFixed(1));
+      });
       var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       o.xAxis = axisCommon({ type: 'category', boundaryGap: false, data: dd,
         axisLabel: { color: MUTED, fontSize: 11, hideOverlap: false,
-          interval: function (i) { return narrow() ? i % step === 0 : dd[i].slice(8, 10) === '01'; },
+          interval: function (i) { return dd[i].slice(8, 10) === '01'; },
           formatter: function (v) { var m = parseInt(v.slice(5, 7), 10) - 1; return MON[m]; } },
         splitLine: { show: false } });
       o.yAxis = axisCommon({ type: 'value', scale: true });
-      o.series = [line(narrow() ? 'Daily mean' : 'Demand', vv, 0,
-        { lineStyle: { width: narrow() ? 1.8 : 1.3, color: PALETTE[0] }, areaStyle: { color: 'rgba(0,115,167,.10)' } })];
+      var roll = av.map(function (_, i, arr) {
+        var a = Math.max(0, i - 3), b = Math.min(arr.length, i + 4), sl = arr.slice(a, b);
+        return +(sl.reduce(function (x, y) { return x + y; }, 0) / sl.length).toFixed(1);
+      });
+      o.series = [
+        { name: 'Daily low', type: 'line', stack: 'band', data: lo, symbol: 'none',
+          lineStyle: { opacity: 0 }, areaStyle: { opacity: 0 }, silent: true, legendHoverLink: false },
+        { name: 'Daily high minus low', type: 'line', stack: 'band', data: span, symbol: 'none',
+          lineStyle: { opacity: 0 }, areaStyle: { color: 'rgba(0,115,167,.07)' }, silent: true, legendHoverLink: false },
+        line('Seven-day mean', roll, 0, { lineStyle: { width: 3, color: PALETTE[0] }, symbol: 'none' })
+      ];
       o.legend.show = false;
       o.grid.bottom = 30;
     }
@@ -184,18 +198,46 @@
       o.xAxis = axisCommon({ type: 'category', boundaryGap: false,
         data: rows.map(function (r) { return r[0] + ':00'; }), splitLine: { show: false } });
       o.yAxis = axisCommon({ type: 'value' });
-      var series = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (ci) {
+      var totals = [];
+      for (var ci = 1; ci <= 9; ci++) {
+        var t = 0;
+        rows.forEach(function (r) { if (typeof r[ci] === 'number') t += r[ci]; });
+        totals.push([ci, t]);
+      }
+      totals.sort(function (a, b) { return b[1] - a[1]; });
+      var keep = totals.slice(0, 5).map(function (x) { return x[0]; });
+      var rest = totals.slice(5).map(function (x) { return x[0]; });
+      var series = keep.map(function (ci) {
         return {
           name: cols[ci], type: 'line', stack: 'supply', showSymbol: false, symbol: 'none',
-          lineStyle: { width: 0.8 }, areaStyle: { opacity: 0.85 }, emphasis: { focus: 'series' },
+          lineStyle: { width: 0.8 }, areaStyle: { opacity: 0.9 }, emphasis: { focus: 'series' },
           data: rows.map(function (r) { return r[ci]; })
         };
       });
+      if (rest.length) {
+        series.push({ name: 'Other', type: 'line', stack: 'supply', showSymbol: false, symbol: 'none',
+          lineStyle: { width: 0.8 }, areaStyle: { opacity: 0.6 },
+          data: rows.map(function (r) {
+            var v = 0;
+            rest.forEach(function (ci) { if (typeof r[ci] === 'number') v += r[ci]; });
+            return +v.toFixed(2);
+          }) });
+      }
       series.push(line('Demand', rows.map(function (r) { return r[10]; }), 10,
         { color: '#0f172a', lineStyle: { width: 2, type: 'dashed', color: '#0f172a' } }));
       series.push(line('Residual demand', rows.map(function (r) { return r[11]; }), 11,
         { color: '#B03218', lineStyle: { width: 2.4, color: '#B03218' } }));
       o.series = series;
+      o.legend = o.legend || {};
+      o.legend.show = true;
+      o.legend.orient = 'horizontal';
+      o.legend.bottom = 0;
+      o.legend.itemGap = 11;
+      o.legend.itemWidth = 9;
+      o.legend.itemHeight = 9;
+      o.legend.textStyle = { color: '#3E3D34', fontSize: 9.5 };
+      o.grid.right = 18;
+      o.grid.bottom = 52;
     }
 
     if (key === 'fig5') {
@@ -460,4 +502,6 @@
       }
     });
   });
+  window.__DASH_MOUNT = mount;
+  window.__DASH_FILL = fillMeta;
 })();
