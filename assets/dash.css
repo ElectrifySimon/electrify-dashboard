@@ -57,3 +57,18 @@ body { background: #F4F4F1; font-family: Figtree, system-ui, sans-serif; color: 
   .dbrand { display: none; }
   .vgrid .panel, .vgrid .panel.full, .vgrid .panel.span-all { grid-column: 1 / -1; }
 }
+
+.fig-n { margin: 0 0 3px; font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #A5A48F; }
+.vgrid .panel .cite { margin: 4px 0 0; font-size: 7.5px; line-height: 1.35; color: #A9A899; }
+.vgrid .panel .cite { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+
+.drail .tab svg { width: 15px; height: 15px; flex: 0 0 15px; stroke: currentColor; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: .78; }
+.drail .tab.on svg { opacity: 1; }
+.vgrid .card.panel { border: 1px solid rgba(20,20,15,.10); }
+
+/* muted text must clear 4.5:1 on white */
+.dbar-s, .dbar-s.sub { color: #5E5D52; }
+.dkpi .kpi .t { color: #55544A; }
+.vgrid .panel .unit { color: #5E5D52; }
+.vgrid .panel .cite { color: #6A6959; }
+.fig-n { color: #6A6959; }

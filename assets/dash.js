@@ -21,7 +21,7 @@
 
   function show(id) {
     document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v.id === id); });
-    document.querySelectorAll('.drail .tab').forEach(function (b) { b.classList.toggle('on', b.dataset.view === id); });
+    document.querySelectorAll('.drail .tab').forEach(function (b) { var on = b.dataset.view === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     var view = document.getElementById(id);
     if (view) {
       mountView(view);

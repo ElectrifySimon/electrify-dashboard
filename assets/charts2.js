@@ -16,7 +16,7 @@
         textStyle: { color: '#fff', fontSize: 11.5 }, padding: [7, 10] },
       xAxis: { type: 'category', axisLine: { lineStyle: { color: '#cbd5e1', width: 1 } },
         axisTick: { show: false }, axisLabel: { color: MUTED, fontSize: 10.5, showMaxLabel: true } },
-      yAxis: { type: 'value', splitLine: { show: false }, axisLine: { show: false },
+      yAxis: { type: 'value', splitLine: { show: true, lineStyle: { color: 'rgba(20,20,15,.07)', width: 1 } }, axisLine: { show: false },
         axisTick: { show: false }, axisLabel: { color: MUTED, fontSize: 10.5 } }
     };
     return Object.assign(o, extra || {});

@@ -198,18 +198,46 @@
       o.xAxis = axisCommon({ type: 'category', boundaryGap: false,
         data: rows.map(function (r) { return r[0] + ':00'; }), splitLine: { show: false } });
       o.yAxis = axisCommon({ type: 'value' });
-      var series = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (ci) {
+      var totals = [];
+      for (var ci = 1; ci <= 9; ci++) {
+        var t = 0;
+        rows.forEach(function (r) { if (typeof r[ci] === 'number') t += r[ci]; });
+        totals.push([ci, t]);
+      }
+      totals.sort(function (a, b) { return b[1] - a[1]; });
+      var keep = totals.slice(0, 5).map(function (x) { return x[0]; });
+      var rest = totals.slice(5).map(function (x) { return x[0]; });
+      var series = keep.map(function (ci) {
         return {
           name: cols[ci], type: 'line', stack: 'supply', showSymbol: false, symbol: 'none',
-          lineStyle: { width: 0.8 }, areaStyle: { opacity: 0.85 }, emphasis: { focus: 'series' },
+          lineStyle: { width: 0.8 }, areaStyle: { opacity: 0.9 }, emphasis: { focus: 'series' },
           data: rows.map(function (r) { return r[ci]; })
         };
       });
+      if (rest.length) {
+        series.push({ name: 'Other', type: 'line', stack: 'supply', showSymbol: false, symbol: 'none',
+          lineStyle: { width: 0.8 }, areaStyle: { opacity: 0.6 },
+          data: rows.map(function (r) {
+            var v = 0;
+            rest.forEach(function (ci) { if (typeof r[ci] === 'number') v += r[ci]; });
+            return +v.toFixed(2);
+          }) });
+      }
       series.push(line('Demand', rows.map(function (r) { return r[10]; }), 10,
         { color: '#0f172a', lineStyle: { width: 2, type: 'dashed', color: '#0f172a' } }));
       series.push(line('Residual demand', rows.map(function (r) { return r[11]; }), 11,
         { color: '#B03218', lineStyle: { width: 2.4, color: '#B03218' } }));
       o.series = series;
+      o.legend = o.legend || {};
+      o.legend.show = true;
+      o.legend.orient = 'horizontal';
+      o.legend.bottom = 0;
+      o.legend.itemGap = 11;
+      o.legend.itemWidth = 9;
+      o.legend.itemHeight = 9;
+      o.legend.textStyle = { color: '#3E3D34', fontSize: 9.5 };
+      o.grid.right = 18;
+      o.grid.bottom = 52;
     }
 
     if (key === 'fig5') {
