@@ -45,7 +45,7 @@
       var next = tabs[Math.min(tabs.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))];
       if (next) { e.preventDefault(); show(next.dataset.view); }
     });
-    setTimeout(function () { show('v1'); }, 120);
-    setTimeout(function () { show('v1'); }, 900);
+    setTimeout(function () { show('v2'); }, 120);
+    setTimeout(function () { show('v2'); }, 900);
   });
 })();
