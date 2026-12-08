@@ -518,3 +518,41 @@ body{
 .see-more ul{margin:8px 0 0 18px;color:#334155}
 .see-more li{margin:0 0 6px}
 .rail-n{font:600 11px/1 ui-monospace,monospace;color:#94a3b8;margin-right:6px}
+
+/* dashboard density pass: KPI band, pills, card grid */
+.kpi-band{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:1440px;margin:0 auto;padding:8px 28px 0}
+.kpi-band .kpi{background:#fff;border:1px solid #E8E6DF;border-radius:12px;padding:12px 14px 11px}
+.kpi-band .t{margin:0 0 4px;font-size:9.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:#6B6A60}
+.kpi-band .v{margin:0;font-size:22px;font-weight:650;letter-spacing:-.02em;color:#14140F;line-height:1.05}
+.kpi-band .s{margin:3px 0 0;font-size:11px;color:#8A8979}
+.sec-pills{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;max-width:1440px;margin:14px auto 0;padding:8px 28px;background:linear-gradient(#F6F6F3 72%,rgba(246,246,243,0))}
+.sec-pills a{font-size:12px;font-weight:600;color:#4B4A40;text-decoration:none;background:#fff;border:1px solid #E8E6DF;border-radius:999px;padding:5px 11px}
+.sec-pills a:hover{color:#0073AB;border-color:#BFDCEA}
+.rep-sec{max-width:1440px;margin:0 auto;padding:26px 28px 4px;border-top:1px solid #E8E6DF}
+.rep-sec:first-of-type{border-top:0}
+.rep-sec > .lede{max-width:78ch;margin:0 0 14px;color:#334155;font-size:14.5px;line-height:1.5}
+.rep-sec h2{font-size:24px;line-height:1.24;max-width:34ch;margin:0 0 8px}
+.rep-sec .sec-kicker{margin:0 0 8px}
+.rep-sec .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:14px}
+.rep-sec .panel.full{grid-column:1/-1}
+.rep-sec .panel{padding:14px 16px 12px}
+.rep-sec .panel h3{font-size:13.5px;line-height:1.32}
+.rep-sec .panel .unit{font-size:11.5px;margin:4px 0 8px}
+.rep-sec .plot{height:240px}
+.rep-sec .panel.full .plot{height:300px}
+.rep-sec .secsub{margin:22px 0 4px;font-size:12px}
+.see-more{margin:12px 0 10px}
+@media(max-width:900px){.kpi-band{grid-template-columns:repeat(2,minmax(0,1fr))}.rep-sec .row{grid-template-columns:1fr}}
+
+/* flow panels into a dashboard grid instead of one panel per row */
+.rep-sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.rep-sec > :not(.row){grid-column:1/-1}
+.rep-sec .row{display:contents}
+.rep-sec .panel{grid-column:span 1}
+.rep-sec .panel.full{grid-column:span 2}
+.rep-sec .panel.full .plot{height:280px}
+@media(max-width:1200px){.rep-sec{grid-template-columns:repeat(2,minmax(0,1fr))}.rep-sec .panel.full{grid-column:1/-1}}
+@media(max-width:760px){.rep-sec{grid-template-columns:1fr}.rep-sec .panel.full{grid-column:1/-1}}
+
+.rep-sec .panel:only-of-type{grid-column:span 2}
+.rep-sec .panel:only-of-type .plot{height:280px}
