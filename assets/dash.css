@@ -54,6 +54,13 @@ body { background: var(--bg); color: var(--ink); font-family: Figtree, system-ui
 }
 @media (max-width: 720px) {
   .dash { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .vgrid .panel .plot { height: 250px; }
+  .vgrid .panel.full .plot, .vgrid .panel.span-all .plot { height: 310px; }
+  .vgrid .panel { padding: 10px 11px 8px; }
+  .vgrid .panel h3 { font-size: 12px; }
+  .flow-claim { margin: 0 0 10px; }
+  .dbar { padding: 10px 14px 11px; gap: 8px; }
+  .views { padding: 10px 12px 14px; }
   .drail { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px; }
   .dbrand { display: none; }
   .vgrid .panel, .vgrid .panel.full, .vgrid .panel.span-all { grid-column: 1 / -1; }
@@ -66,3 +73,9 @@ body { background: var(--bg); color: var(--ink); font-family: Figtree, system-ui
 /* the KPI row sits inside the header: the section wrapper must not re-grid it */
 .dbar .kpis { display: block; margin: 0; }
 .dbar .kpis .dkpi { display: grid; }
+
+@media (max-width: 430px) {
+  .dkpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dkpi .kpi .v { font-size: 17px; }
+  .drail .tab { font-size: 12px; padding: 8px; }
+}
