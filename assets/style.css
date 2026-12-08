@@ -556,3 +556,9 @@ body{
 
 .rep-sec .panel:only-of-type{grid-column:span 2}
 .rep-sec .panel:only-of-type .plot{height:280px}
+
+/* busy figures get the full width; small multiples stay one column */
+.rep-sec .panel.full{grid-column:1/-1}
+.rep-sec .panel.full .plot{height:320px}
+.rep-sec .panel:only-of-type{grid-column:1/-1}
+.rep-sec .panel:only-of-type .plot{height:320px}
