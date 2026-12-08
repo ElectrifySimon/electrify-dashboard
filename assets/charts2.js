@@ -235,35 +235,38 @@
   }
 
 
+  function avril() { return window.AVRIL_FIGS || {}; }
+
+  function dayAxis(max) {
+    return { type: 'value', min: 0, max: max, interval: 24,
+      axisLine: { lineStyle: { color: '#cbd5e1' } }, axisTick: { show: false },
+      axisLabel: { color: MUTED, fontSize: 10.5,
+        formatter: function (v) { return DAYS[Math.round(v / 24)] || ''; } },
+      splitLine: { show: false } };
+  }
+  var HOURAX = { type: 'value', min: 0, max: 168,
+    axisLine: { lineStyle: { color: '#cbd5e1' } }, axisTick: { show: false },
+    axisLabel: { color: MUTED, fontSize: 10.5, interval: 24,
+      formatter: function (v) { return DAYS[Math.round(v / 24)] || ''; } },
+    splitLine: { show: false } };
+  var GWAX = { type: 'value', name: 'GW', nameTextStyle: { color: MUTED, fontSize: 10 },
+    axisLine: { show: false }, axisTick: { show: false },
+    splitLine: { lineStyle: { color: '#eef2f6' } }, axisLabel: { color: MUTED, fontSize: 10.5 } };
+
   function fig7slice() {
-    var rows = X.fig7.rows, cats = [], load = [], wind = [], solar = [];
-    rows.forEach(function (r, i) {
-      cats.push(DAYS[Math.floor(i / 24)] + ' ' + (i % 24) + 'h');
-      load.push(r[1]); wind.push(r[2]); solar.push(r[3]);
+    var f = (avril().fig7) || { hour: [], load: [], wind: [], solar: [],
+      sliceHour: [], sliceLoad: [], sliceWind: [], sliceSolar: [] };
+    var left = [], right = [];
+    f.hour.forEach(function (h, i) { left.push([h, f.load[i]]); });
+    var W = [], S = [];
+    f.hour.forEach(function (h, i) { W.push([h, f.wind[i]]); S.push([h, f.solar[i]]); });
+    var sL = [], sW = [], sS = [];
+    f.sliceHour.forEach(function (h, i) {
+      sL.push([h, f.sliceLoad[i]]); sW.push([h, f.sliceWind[i]]); sS.push([h, f.sliceSolar[i]]);
     });
-    var B = [[0, 6], [7, 18], [19, 23]];
-    function approx(arr) {
-      var out = [];
-      for (var d = 0; d < 7; d++) {
-        B.forEach(function (b) {
-          var s = 0, c = 0, h;
-          for (h = b[0]; h <= b[1]; h++) { var v = arr[d * 24 + h]; if (v != null) { s += v; c++; } }
-          var m = c ? s / c : null;
-          for (h = b[0]; h <= b[1]; h++) out[d * 24 + h] = m == null ? null : +m.toFixed(2);
-        });
-      }
-      return out;
-    }
-    var AX = { type: 'category', data: cats, axisTick: { show: false },
-      axisLine: { lineStyle: { color: '#cbd5e1' } },
-      axisLabel: { color: MUTED, fontSize: 10.5, interval: function (i) { return i % 24 === 0; },
-        formatter: function (v, i) { return DAYS[i / 24] || ''; }, showMaxLabel: false } };
-    var AY = { type: 'value', name: 'GW', nameTextStyle: { color: MUTED, fontSize: 10 },
-      axisLine: { show: false }, axisTick: { show: false },
-      splitLine: { lineStyle: { color: '#eef2f6' } }, axisLabel: { color: MUTED, fontSize: 10.5 } };
-    function s(name, data, i, color, stepped) {
+    function ln2(name, data, color, i, stepped) {
       return { name: name, type: 'line', xAxisIndex: i, yAxisIndex: i, data: data,
-        symbol: 'none', smooth: stepped ? 0 : 0.16, step: stepped ? 'end' : false,
+        symbol: 'none', smooth: 0, step: stepped ? 'end' : false, showSymbol: false,
         lineStyle: { width: 2, color: color }, itemStyle: { color: color } };
     }
     return {
@@ -275,17 +278,81 @@
       grid: [{ left: '7%', right: '52%', top: 36, bottom: 58 },
              { left: '55%', right: '3%', top: 36, bottom: 58 }],
       legend: legend(),
-      xAxis: [Object.assign({}, AX, { gridIndex: 0 }), Object.assign({}, AX, { gridIndex: 1 })],
-      yAxis: [Object.assign({}, AY, { gridIndex: 0 }), Object.assign({}, AY, { gridIndex: 1 })],
+      xAxis: [Object.assign({}, HOURAX, { gridIndex: 0 }), Object.assign({}, HOURAX, { gridIndex: 1 })],
+      yAxis: [Object.assign({}, GWAX, { gridIndex: 0 }), Object.assign({}, GWAX, { gridIndex: 1 })],
       series: [
-        s('Demand', load, 0, ACC, false),
-        s('Wind', wind, 0, ACC3, false),
-        s('Solar', solar, 0, ACC2, false),
-        s('Demand (sliced)', approx(load), 1, ACC, true),
-        s('Wind (sliced)', approx(wind), 1, ACC3, true),
-        s('Solar (sliced)', approx(solar), 1, ACC2, true)
+        ln2('Demand', left, ACC, 0, false),
+        ln2('Wind', W, ACC3, 0, false),
+        ln2('Solar', S, ACC2, 0, false),
+        ln2('Demand (sliced)', sL, ACC, 1, true),
+        ln2('Wind (sliced)', sW, ACC3, 1, true),
+        ln2('Solar (sliced)', sS, ACC2, 1, true)
       ]
     };
+  }
+
+  function fig10() {
+    var f = (avril().fig10 || {}).moderate || {};
+    var SECT = ['Transportation', 'Commercial', 'Residential', 'Industrial', 'Other'];
+    var COL = [ACC, ACC2, ACC3, '#009870', '#94a3b8'];
+    function g(key, i) {
+      var d = f[key] || { hours: [], series: {} };
+      return {
+        xAxisIndex: i, yAxisIndex: i, type: 'line', stack: 'load', symbol: 'none',
+        smooth: 0.1, data: (d.series[SECT[0]] || []).map(function () { return 0; })
+      };
+    }
+    var series = [];
+    ['fall', 'peak'].forEach(function (key, i) {
+      SECT.forEach(function (name, si) {
+        var d = (f[key] || { series: {} }).series[name] || [];
+        series.push({ name: name, type: 'line', stack: 'load' + i, xAxisIndex: i, yAxisIndex: i,
+          symbol: 'none', smooth: 0.12, data: d,
+          lineStyle: { width: 1, color: COL[si] },
+          areaStyle: { color: COL[si], opacity: 0.75 } });
+      });
+    });
+    var hours = (f.fall || {}).hours || [];
+    function catAx(i) {
+      return { type: 'category', gridIndex: i, data: hours, axisTick: { show: false },
+        axisLine: { lineStyle: { color: '#cbd5e1' } },
+        axisLabel: { color: MUTED, fontSize: 10.5, interval: 5, showMaxLabel: true } };
+    }
+    return {
+      animation: false,
+      title: [
+        { text: 'Fall day, moderate', left: '2%', top: 0, textStyle: { fontSize: 11, color: MUTED, fontWeight: 600 } },
+        { text: 'Peak day, moderate', left: '54%', top: 0, textStyle: { fontSize: 11, color: MUTED, fontWeight: 600 } }
+      ],
+      grid: [{ left: '7%', right: '52%', top: 36, bottom: 58 }, { left: '55%', right: '3%', top: 36, bottom: 58 }],
+      legend: legend(),
+      xAxis: [catAx(0), catAx(1)],
+      yAxis: [Object.assign({}, GWAX, { gridIndex: 0, name: 'MW' }), Object.assign({}, GWAX, { gridIndex: 1, name: 'MW' })],
+      series: series
+    };
+  }
+
+  function fig11() {
+    var f = avril().fig11 || { hour: [], historical: [], climate: [], variants: [[], [], []] };
+    function series(name, data, color, dash) {
+      return { name: name, type: 'line', data: data, symbol: 'none', smooth: 0.12,
+        lineStyle: { width: dash ? 1.8 : 2.2, color: color, type: dash ? 'dashed' : 'solid' },
+        itemStyle: { color: color } };
+    }
+    var ax = Object.assign({}, HOURAX, { axisLabel: { color: MUTED, fontSize: 10.5, interval: 24,
+      formatter: function (v) { return DAYS[Math.round(v / 24)] || ''; } } });
+    return base({
+      xAxis: ax,
+      yAxis: Object.assign({}, GWAX),
+      series: [
+        series('Historical national normal', f.historical, INK, false),
+        series('With climate change', f.climate, ACC2, false),
+        series('Flexibility variant 1', (f.variants[0] || []), ACC, true),
+        series('Flexibility variant 2', (f.variants[1] || []), ACC3, true),
+        series('Flexibility variant 3', (f.variants[2] || []), '#009870', true)
+      ],
+      legend: legend()
+    });
   }
 
   function D19() { return window.PLA_DATA.fig19; }
@@ -294,7 +361,7 @@
     'chart-fig7': fig7, 'chart-fig8': fig8, 'chart-fig12': fig12,
     'chart-fig16': fig16, 'chart-fig22': fig22, 'chart-fig24': fig24,
     'chart-fig15': fig15, 'chart-evpeak': evPeak, 'chart-evtotal': evTotal,
-    'chart-fig7slice': fig7slice
+    'chart-fig7slice': fig7slice, 'chart-fig10': fig10, 'chart-fig11': fig11
   };
 
   window.__PLOT_BUILDERS = window.__PLOT_BUILDERS || {};
