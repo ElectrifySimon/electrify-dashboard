@@ -547,6 +547,6 @@ body{
 
 @media(max-width:1200px){.rep-sec{grid-template-columns:repeat(6,minmax(0,1fr))}.rep-sec .panel.full,.rep-sec .panel.span-all,.rep-sec .panel:only-of-type{grid-column:span 12}}
 @media(max-width:900px){.kpi-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.rep-sec{grid-template-columns:1fr}}
+@media(max-width:760px){.rep-sec{grid-template-columns:1fr}.rep-sec .panel,.rep-sec .panel.full,.rep-sec .panel.span-all{grid-column:1/-1}}
 
 .rep-sec .act-figure{grid-column:span 12}
