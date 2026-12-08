@@ -1,0 +1,129 @@
+"""Regroup the dashboard panels into the report's seven-section flow.
+
+Order, titles and grouping follow electrify-planning's argument:
+1 timing enters the capacity decision, 2 four driver groups by sector,
+3 a family of curves, 4 residual demand, 5 time-slice compression,
+6 methodological priorities, 7 capacity credit.
+"""
+import re
+import pathlib
+
+P = pathlib.Path('index.html')
+s = P.read_text()
+
+cards = {}
+for m in re.finditer(r'<article class="[^"]*">[\s\S]*?</article>', s):
+    c = m.group(0)
+    pid = re.search(r'id="(chart-[^"]+)"', c)
+    if pid:
+        cards[pid.group(1)] = c
+
+FLOW = [
+    ("01", "Section 1: when demand arrives",
+     "Electrification changes when a country draws power, and that timing now enters the capacity decision.",
+     ["chart-heat", "chart-weekend"]),
+    ("02", "Section 2: demand drivers",
+     "Four groups of drivers set demand profiles, and each sector weights them differently.",
+     ["chart-fig16", "chart-fig13", "chart-fig14", "chart-fig15", "chart-fig19",
+      "chart-evpeak", "chart-evtotal", "chart-fig8", "chart-fig12", "chart-indnorm",
+      "chart-fig22", "chart-fig23", "chart-fig24", "chart-actemp", "chart-acyear"]),
+    ("03", "Section 3: family of curves",
+     "A country's demand is a family of curves, and planning must cover the most demanding one.",
+     ["chart-fig1", "chart-fig2", "chart-fig18", "chart-fig7"]),
+    ("04", "Section 4: residual demand",
+     "Wind and solar reduce residual demand to 1.7 GW at their best hour, while 99% of the year requires more than 10 GW.",
+     ["chart-fig3ldc", "chart-fig4", "chart-ramp"]),
+    ("05", "Section 5: time slices",
+     "Most long-term models compress a year of hours into 10 to 64 time slices, and the compression moves the peak.",
+     ["chart-fig7slice", "chart-fig17"]),
+    ("06", "Section 6: priorities",
+     "Five methodological priorities for long-term energy models.",
+     ["chart-fig10", "chart-fig11"]),
+    ("07", "Section 7: capacity credit",
+     "Timing determines the capacity credit, and the capacity credit determines the mix and the cost.",
+     ["chart-fig5"]),
+]
+
+used = [pid for _, _, _, ids in FLOW for pid in ids]
+missing = [pid for pid in used if pid not in cards]
+orphan = [pid for pid in cards if pid not in used]
+print('missing from page:', missing)
+print('not placed:', orphan)
+
+# KPI strip: take the tile row only, by balanced <div> depth
+src = s
+i = src.find('<div class="dkpi"')
+assert i > 0, 'kpi strip not found'
+depth = 0
+j = i
+while j < len(src):
+    if src.startswith('<div', j):
+        depth += 1
+        j = src.find('>', j) + 1
+        continue
+    if src.startswith('</div', j):
+        depth -= 1
+        j = src.find('>', j) + 1
+        if depth == 0:
+            break
+        continue
+    j += 1
+tiles = src[i:j]
+kpi = '<section class="kpis" id="kpis" aria-label="Headline numbers">' + tiles + '</section>'
+
+rail, views = [], []
+for i, (num, label, claim, ids) in enumerate(FLOW):
+    on = ' on' if i == 0 else ''
+    sel = 'true' if i == 0 else 'false'
+    rail.append(f'      <button class="tab{on}" role="tab" aria-selected="{sel}" data-view="v{int(num)}">'
+                f'<span class="rn">{num}</span>{label}</button>')
+    body = '\n'.join('        ' + cards[pid] for pid in ids if pid in cards)
+    views.append(f'''    <section class="view{on}" id="v{int(num)}" role="tabpanel" aria-label="{label}">
+      <h2 class="flow-claim">{claim}</h2>
+      <div class="vgrid">
+{body}
+      </div>
+    </section>''')
+
+doc = f'''<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning for electrification: demand profiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dash.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=41">
+</head>
+<body>
+<div class="dash">
+  <aside class="drail tabs" role="tablist" aria-label="Report sections">
+    <div class="dbrand"><span class="dk">Dashboard</span><span class="dt">Planning for electrification with renewables</span></div>
+{chr(10).join(rail)}
+  </aside>
+  <div class="dstage">
+    <header class="dbar">
+      {kpi}
+    </header>
+    <main class="views">
+{chr(10).join(views)}
+    </main>
+  </div>
+</div>
+<script src="assets/echarts.min.js"></script>
+<script src="assets/data.js?v=37"></script>
+<script src="assets/avril_extra.js?v=37"></script>
+<script src="assets/app.js?v=53"></script>
+<script src="assets/derived.js?v=37"></script>
+<script src="assets/avril-figures.js?v=2"></script>
+<script src="assets/charts2.js?v=50"></script>
+<script src="assets/palette.js?v=37"></script>
+<script src="assets/mount.js?v=3"></script>
+<script src="assets/dash.js?v=5"></script>
+</body>
+</html>
+'''
+P.write_text(doc)
+print('views', len(views), 'panels placed', len(used) - len(missing), 'bytes', len(doc))
