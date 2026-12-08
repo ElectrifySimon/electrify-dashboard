@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=39">
+<link rel="stylesheet" href="assets/style.css?v=41">
 </head>
 <body>
 <div id="grain" aria-hidden="true"></div>
@@ -77,11 +77,6 @@
       <div class="kpi"><p class="t">EU-27 flexibility, 2030</p><p class="v">164 / 130</p><p class="s">GW upward / downward</p></div>
     </section>
 
-    <nav class="sec-pills" aria-label="Sections">
-      <a href="#sec-1">01 Concepts</a><a href="#sec-2">02 Variants</a><a href="#sec-3">03 Drivers</a>
-      <a href="#sec-4">04 Sectors</a><a href="#sec-5">05 Models</a><a href="#sec-6">06 Challenges</a><a href="#sec-7">07 Recommendations</a>
-    </nav>
-
     <section class="rep-sec" id="sec-1">
       <p class="sec-num">01</p>
       <p class="sec-kicker">Demand profile concepts</p>
@@ -124,7 +119,7 @@
         </article>
       </div>
       <div class="row">
-<article class="panel full">
+<article class="panel">
           <h3>Demand lifts across the whole year in winter, and every day carries a breakfast shoulder and an evening plateau</h3>
           <p class="unit">Mean hourly demand (GW) by month and hour of day, Germany, 2024.</p>
           <div class="plot" id="chart-heat"></div>
@@ -132,7 +127,7 @@
         </article>
       </div>
       <div class="row">
-<article class="panel full">
+<article class="panel">
           <h3>Weekends never reach the weekday morning peak, so the working week sets the capacity requirement</h3>
           <p class="unit">Mean hourly demand (GW), weekdays against weekends, Germany, 2024.</p>
           <div class="plot" id="chart-weekend"></div>
@@ -140,13 +135,13 @@
         </article>
       </div>
       <div class="row">
-<article class="panel">
+<article class="panel full">
           <h3 data-head="fig4"></h3>
           <p class="unit" data-unit="fig4"></p>
           <div class="plot" id="chart-fig4"></div>
           <p class="cite" data-source="fig4"></p>
         </article>
-<article class="panel full">
+<article class="panel">
           <h3 data-head="fig17"></h3>
           <p class="unit" data-unit="fig17"></p>
           <div class="plot" id="chart-fig17"></div>
@@ -191,7 +186,7 @@
       <h2>Buildings, transport and industry each carry a different curve, and the difference survives aggregation.</h2>
       <p class="lede">A building responds to weather and tariffs, a vehicle to when it is plugged in, and a plant to its production schedule. The report illustrates each with annex figures.</p>
       <div class="row">
-<article class="panel full">
+<article class="panel">
           <h3>Steel sets the base of the industrial day and other industry sets the evening, so the total tracks the shift pattern</h3>
           <p class="unit">Hourly load by segment (MW), composite plant.</p>
           <div class="plot" id="chart-fig8"></div>
@@ -220,7 +215,7 @@
           <div class="plot" id="chart-fig13"></div>
           <p class="cite" data-source="fig13"></p>
         </article>
-<article class="panel full">
+<article class="panel">
           <h3 data-head="fig18"></h3>
           <p class="unit" data-unit="fig18"></p>
           <div class="plot" id="chart-fig18"></div>
@@ -228,13 +223,13 @@
         </article>
       </div>
       <div class="row">
-<article class="panel full">
+<article class="panel">
           <h3>Household load at eight in the evening falls 46% between 2019 and 2050, and almost all of it comes out of lighting</h3>
           <p class="unit">Hourly household load (index, 1 = the 2019 evening peak), eight appliances, 2019 against 2050.</p>
           <div class="plot" id="chart-fig15"></div>
           <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
         </article>
-<article class="panel full">
+<article class="panel">
           <h3>Above 25 °C every extra degree of heat adds air conditioning load, and the response is close to linear</h3>
           <p class="unit">Daily air conditioning demand (TWh) against daily maximum temperature (°C), India, 2050s.</p>
           <div class="plot" id="chart-actemp"></div>
@@ -251,7 +246,7 @@
       </div>
       <h3 class="secsub">Transport</h3>
       <div class="row">
-<article class="panel full">
+<article class="panel">
           <h3 data-head="fig19"></h3>
           <p class="unit" data-unit="fig19"></p>
           <div class="plot" id="chart-fig19"></div>
@@ -288,13 +283,13 @@
         </article>
       </div>
       <div class="row">
-<article class="panel full">
+<article class="panel">
           <h3>Machine drives run flat, process heating ramps with production, and HVAC drops at weekends, so one site holds three different loads</h3>
           <p class="unit">Normalised hourly load by end use, weekday against weekend.</p>
           <div class="plot" id="chart-fig12"></div>
           <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
         </article>
-<article class="panel full">
+<article class="panel">
           <h3>Steel and chemicals still burn coal, while machinery and non-ferrous metals already run mostly on electricity</h3>
           <p class="unit">Final energy by fuel (PJ) and electrification rate (%), manufacturing subsectors.</p>
           <div class="plot" id="chart-fig22"></div>
@@ -302,7 +297,7 @@
         </article>
       </div>
       <div class="row">
-<article class="panel full">
+<article class="panel">
           <h3>A cement kiln holds its load through the day, which makes it a candidate for a flat, always-on supply contract</h3>
           <p class="unit">Electricity load (MW), cement plant, 45-minute readings.</p>
           <div class="plot" id="chart-fig24"></div>
@@ -325,13 +320,13 @@
       <h2>In long-term planning, the alignment between VRE supply and demand profiles ensures the accurate representation of the value of low-cost VRE.</h2>
       <p class="lede">Profiles enter the model as a limited set of hours. The compression decides the capacity credit given to wind and solar, and with it the generation mix and the system cost.</p>
       <div class="row">
-<article class="panel full">
+<article class="panel">
           <h3 data-head="fig3ldc"></h3>
           <p class="unit" data-unit="fig3ldc"></p>
           <div class="plot" id="chart-fig3ldc"></div>
           <p class="cite" data-source="fig3ldc"></p>
         </article>
-<article class="panel full">
+<article class="panel">
           <h3>Residual demand climbs fastest in the late afternoon, and that hour sets the ramping capacity the system needs</h3>
           <p class="unit">Hour-on-hour change in residual demand (GW), California, 21 June 2024.</p>
           <div class="plot" id="chart-ramp"></div>
@@ -370,13 +365,13 @@
         </ul>
       </details>
           <div class="row">
-        <article class="panel">
+        <article class="panel full">
           <h3>Los Angeles builds the profile from the bottom up, and the evening peak survives every scenario</h3>
           <p class="unit">Hourly electricity by end use (MW), LA100 2045, moderate scenario, fall day and peak day.</p>
           <div class="plot" id="chart-fig10"></div>
           <p class="cite">Source: NREL (2021), Los Angeles 100% Renewable Energy Study, Figure 10 of the report.</p>
         </article>
-        <article class="panel">
+        <article class="panel full">
           <h3>Belgium starts from the historical curve and adds electrification, climate and flexibility on top of it</h3>
           <p class="unit">National load (GW) by hour across one week, historical normal against climate-adjusted and three flexibility variants.</p>
           <div class="plot" id="chart-fig11"></div>
@@ -437,6 +432,14 @@
   function go(){ if(!window.__DASH_MOUNT) return; if(window.__DASH_FILL) window.__DASH_FILL(); pairs.forEach(function(p){ try{window.__DASH_MOUNT(p[0],p[1]);}catch(e){} }); }
   document.addEventListener('DOMContentLoaded', function(){ setTimeout(go,400); setTimeout(go,1200); });
 })();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.rep-sec').forEach(function(s){
+    var p = s.querySelectorAll('.panel');
+    if (p.length % 2 === 1) p[p.length-1].classList.add('span-all');
+  });
+});
 </script>
 </body>
 </html>

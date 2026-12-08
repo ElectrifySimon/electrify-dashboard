@@ -14,23 +14,23 @@
 
   var META = {
     fig1: {
-      head: 'Winter sets the average and July sets the record, so a system sized for the coldest month still meets an 81 GW afternoon in summer.',
+      head: 'Hourly demand profile for Germany across 2024, with the seasonal swing and the summer peak both visible.',
       unit: 'Hourly electricity demand (GW), Germany, 2024.', fig: 'Figure 1'
     },
     fig2: {
-      head: 'A single week in June moves 36 GW, so the annual average hides the range a system has to cover.',
+      head: 'Demand profile for a representative summer week in June 2024 in Germany.',
       unit: 'Hourly electricity demand (GW), one week in June 2024.', fig: 'Figure 2'
     },
     fig3ldc: {
-      head: 'Wind and solar cut residual demand to 1.7 GW at their best hour, and for 99% of the year the system still serves more than 10 GW.',
+      head: 'Load duration curve and residual load duration curve for Germany in 2024.',
       unit: 'Load and residual load duration curves (GW), Germany, 2024, hours sorted by rarity.', fig: 'Figure 3'
     },
     fig4: {
-      head: 'Residual demand nearly triples between late morning and eight in the evening, a 246 GW climb the system has to cover in nine hours.',
+      head: 'Residual demand in California on 21 June 2024, the duck curve of solar PV integration.',
       unit: 'Generation by source and residual demand (GW), California, 21 June 2024.', fig: 'Figure 4'
     },
     fig5: {
-      head: 'Vehicles and electric heating carry most of the 164 GW the EU-27 can flex upward in 2030, which is 22% of peak demand.',
+      head: 'Available upward and downward flexibility by technology, EU-27, 2030.',
       unit: 'Flexible power by technology (GW), EU-27, 2030.', fig: 'Figure 5'
     },
     fig13: {

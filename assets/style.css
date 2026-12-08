@@ -526,11 +526,8 @@ body{
 .kpi-band .v{margin:0;font-size:22px;font-weight:650;letter-spacing:-.02em;color:#14140F;line-height:1.05}
 .kpi-band .s{margin:3px 0 0;font-size:11px;color:#8A8979}
 
-.sec-pills{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;max-width:1440px;margin:14px auto 0;padding:8px 28px;background:linear-gradient(#F6F6F3 72%,rgba(246,246,243,0))}
-.sec-pills a{font-size:12px;font-weight:600;color:#4B4A40;text-decoration:none;background:#fff;border:1px solid #E8E6DF;border-radius:999px;padding:5px 11px}
-.sec-pills a:hover{color:#0073AB;border-color:#BFDCEA}
 
-.rep-sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;
+.rep-sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:start;
   max-width:1440px;margin:0 auto;padding:26px 28px 4px;border-top:1px solid #E8E6DF}
 .rep-sec:first-of-type{border-top:0}
 .rep-sec > :not(.row){grid-column:1/-1}
@@ -540,14 +537,16 @@ body{
 .rep-sec h2{font-size:24px;line-height:1.24;max-width:34ch;margin:0 0 8px;letter-spacing:-.01em}
 .rep-sec > .lede{max-width:78ch;margin:0 0 14px;color:#334155;font-size:14.5px;line-height:1.5}
 .rep-sec .secsub{margin:22px 0 0;font-size:12px}
-.rep-sec .panel{grid-column:span 1;padding:14px 16px 12px}
-.rep-sec .panel.full,.rep-sec .panel:only-of-type{grid-column:1/-1}
+.rep-sec .panel{grid-column:span 6;padding:14px 16px 12px}
+.rep-sec .panel.full,.rep-sec .panel.span-all,.rep-sec .panel:only-of-type{grid-column:span 12}
 .rep-sec .panel h3{font-size:13.5px;line-height:1.32}
 .rep-sec .panel .unit{font-size:11.5px;margin:4px 0 8px}
-.rep-sec .plot{height:240px}
-.rep-sec .panel.full .plot,.rep-sec .panel:only-of-type .plot{height:320px}
+.rep-sec .plot{height:230px}
+.rep-sec .panel.full .plot,.rep-sec .panel.span-all .plot,.rep-sec .panel:only-of-type .plot{height:300px}
 .see-more{margin:12px 0 10px}
 
-@media(max-width:1200px){.rep-sec{grid-template-columns:repeat(2,minmax(0,1fr))}.rep-sec .panel.full,.rep-sec .panel:only-of-type{grid-column:1/-1}}
+@media(max-width:1200px){.rep-sec{grid-template-columns:repeat(6,minmax(0,1fr))}.rep-sec .panel.full,.rep-sec .panel.span-all,.rep-sec .panel:only-of-type{grid-column:span 12}}
 @media(max-width:900px){.kpi-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.rep-sec{grid-template-columns:1fr}}
+
+.rep-sec .act-figure{grid-column:span 12}

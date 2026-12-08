@@ -11,7 +11,7 @@
     var o = {
       animationDuration: 420,
       textStyle: { fontFamily: 'Figtree, sans-serif', color: INK },
-      grid: { left: 46, right: 18, top: 18, bottom: 44 },
+      grid: { left: 46, right: 18, top: 22, bottom: 64 },
       tooltip: { trigger: 'axis', backgroundColor: '#0f172a', borderWidth: 0,
         textStyle: { color: '#fff', fontSize: 11.5 }, padding: [7, 10] },
       xAxis: { type: 'category', axisLine: { lineStyle: { color: '#cbd5e1', width: 1 } },
@@ -26,12 +26,8 @@
       lineStyle: { width: 2, color: color }, itemStyle: { color: color } }, opts || {});
   }
   function legend() {
-    if (window.innerWidth < 760) {
-      return { bottom: 0, type: 'plain', icon: 'roundRect', itemWidth: 8, itemHeight: 8, itemGap: 8,
-        textStyle: { color: MUTED, fontSize: 9.5 } };
-    }
-    return { bottom: 0, type: 'scroll', icon: 'roundRect', itemWidth: 10, itemHeight: 10, itemGap: 13,
-      textStyle: { color: MUTED, fontSize: 10.5 } };
+    return { bottom: 2, type: 'plain', icon: 'roundRect', itemWidth: 8, itemHeight: 8, itemGap: 9,
+      textStyle: { color: MUTED, fontSize: 9.5 } };
   }
 
   function fig7() {
