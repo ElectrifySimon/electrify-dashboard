@@ -110,9 +110,18 @@ doc = f'''<!DOCTYPE html>
 </head>
 <body>
 <div class="dash">
-  <aside class="drail tabs" role="tablist" aria-label="Report sections">
-    <div class="dbrand"><span class="dk">Dashboard</span><span class="dt">Planning for electrification with renewables</span></div>
+  <aside class="drail" aria-label="Report sections">
+    <div class="dbrand">
+      <span class="dmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 5.5 13.5H11L9.5 22 18 10h-5.5z"/></svg></span>
+      <div class="dname"><span class="dk">Demand profiles</span><span class="dt">Planning for electrification with renewables</span></div>
+    </div>
+    <nav class="dnav tabs" role="tablist" aria-label="Report sections">
 {chr(10).join(rail)}
+    </nav>
+    <div class="dfoot">
+      <a class="dlink" href="https://electrifysimon.github.io/electrify-planning/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back to the report</a>
+      <span class="dmeta">IRENA 2026</span>
+    </div>
   </aside>
   <div class="dstage">
     <header class="dbar">

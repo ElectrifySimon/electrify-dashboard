@@ -81,3 +81,40 @@ body { background: var(--bg); color: var(--ink); font-family: Figtree, system-ui
   .dkpi .kpi .v { font-size: 17px; }
   .drail .tab { font-size: 12px; padding: 8px; }
 }
+
+/* ---- polish layer: rail depth, wash, card elevation (DashElectrify finish) ---- */
+.dash { grid-template-columns: 252px minmax(0, 1fr); }
+.drail { padding: 16px 12px 12px; gap: 0; background: var(--surface);
+  box-shadow: inset -1px 0 0 var(--line), 0 10px 30px rgba(8,19,31,.06); }
+.dbrand { display: flex; align-items: flex-start; gap: 11px; padding: 4px 6px 16px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.dmark { width: 30px; height: 30px; border-radius: 8px; flex: 0 0 30px; display: grid; place-items: center; margin-top: 1px;
+  background: linear-gradient(160deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #052a3d)); }
+.dmark svg { width: 17px; height: 17px; stroke: none; fill: #fff; }
+.dname { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dk { font-size: 9.5px; letter-spacing: .18em; }
+.dt { font-size: 13px; font-weight: 650; line-height: 1.24; letter-spacing: -.01em; }
+.dnav { display: flex; flex-direction: column; gap: 2px; }
+.drail .tab { position: relative; font-size: 13.5px; padding: 8px 12px 8px 14px; border-radius: 9px; }
+.drail .tab svg { width: 16px; height: 16px; flex: 0 0 16px; }
+.drail .tab.on { background: color-mix(in srgb, var(--accent) 11%, var(--surface)); color: var(--ink); box-shadow: none; }
+.drail .tab.on::before { content: ""; position: absolute; left: 3px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--accent); }
+.dfoot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.dlink { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; color: var(--muted);
+  text-decoration: none; padding: 8px 10px; border-radius: 8px; }
+.dlink svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+.dlink:hover { background: var(--surface2); color: var(--ink); }
+.dmeta { font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); padding: 4px 10px 0; }
+.dlink { color: var(--ink); opacity: .82; }
+.dlink:hover { opacity: 1; }
+
+.dstage { background: var(--bg); }
+.views { background:
+  radial-gradient(1100px 460px at 50% -18%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%) no-repeat, var(--bg); }
+.dbar { box-shadow: 0 1px 0 var(--line); }
+.dkpi .kpi { box-shadow: var(--e2); }
+.vgrid .panel { box-shadow: var(--e2); border-radius: 13px; }
+@media (max-width: 720px) {
+  .dash { grid-template-columns: 1fr; }
+  .dbrand, .dfoot { display: none; }
+  .dnav { flex-direction: row; gap: 4px; }
+}

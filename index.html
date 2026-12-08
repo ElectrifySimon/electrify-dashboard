@@ -7,13 +7,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/dash.css?v=13">
+<link rel="stylesheet" href="assets/dash.css?v=15">
 <link rel="stylesheet" href="assets/style.css?v=41">
 </head>
 <body>
 <div class="dash">
-  <aside class="drail tabs" role="tablist" aria-label="Report sections">
-    <div class="dbrand"><span class="dk">Dashboard</span><span class="dt">Planning for electrification with renewables</span></div>
+  <aside class="drail" aria-label="Report sections">
+    <div class="dbrand">
+      <span class="dmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 5.5 13.5H11L9.5 22 18 10h-5.5z"/></svg></span>
+      <div class="dname"><span class="dk">Demand profiles</span><span class="dt">Planning for electrification with renewables</span></div>
+    </div>
+    <nav class="dnav tabs" role="tablist" aria-label="Report sections">
       <button class="tab on" role="tab" aria-selected="true" data-view="v1" title="Electrification changes when a country draws power, and that timing now enters the capacity decision."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>When demand arrives</button>
       <button class="tab" role="tab" aria-selected="false" data-view="v2" title="Four groups of drivers set demand profiles, and each sector weights them differently."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>Demand drivers</button>
       <button class="tab" role="tab" aria-selected="false" data-view="v3" title="A country's demand is a family of curves, and planning must cover the most demanding one."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3.5 0 3.5-9 7-9s3.5 9 7 9 3.5-5 4-5"/><path d="M3 20h18"/></svg>Family of curves</button>
@@ -21,6 +25,11 @@
       <button class="tab" role="tab" aria-selected="false" data-view="v5" title="Most long-term models compress a year of hours into 10 to 64 time slices, and the compression moves the peak."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="4" rx="1.2"/><rect x="3" y="11.5" width="12" height="4" rx="1.2"/><rect x="3" y="18" width="7" height="3" rx="1.2"/></svg>Time slices</button>
       <button class="tab" role="tab" aria-selected="false" data-view="v6" title="Five methodological priorities for long-term energy models."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l3 3 4-5 4 5 4-4"/><path d="M4 17h16M4 20h10"/></svg>Priorities</button>
       <button class="tab" role="tab" aria-selected="false" data-view="v7" title="Timing determines the capacity credit, and the capacity credit determines the mix and the cost."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="15" height="9" rx="2"/><path d="M18 11h2.5v3H18"/><path d="M6.5 12.5h1.5m2.5 0h1.5"/></svg>Capacity credit</button>
+    </nav>
+    <div class="dfoot">
+      <a class="dlink" href="https://electrifysimon.github.io/electrify-planning/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back to the report</a>
+      <span class="dmeta">IRENA 2026</span>
+    </div>
   </aside>
   <div class="dstage">
     <header class="dbar">
@@ -251,7 +260,7 @@
 <script src="assets/data.js?v=37"></script>
 <script src="assets/avril_extra.js?v=37"></script>
 <script src="assets/app.js?v=53"></script>
-<script src="assets/derived.js?v=38"></script>
+<script src="assets/derived.js?v=37"></script>
 <script src="assets/avril-figures.js?v=2"></script>
 <script src="assets/charts2.js?v=50"></script>
 <script src="assets/palette.js?v=37"></script>
