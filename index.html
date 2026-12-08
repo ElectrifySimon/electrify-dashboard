@@ -3,443 +3,255 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demand profiles dashboard | IRENA 2026</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230073AB'/></svg>">
+<title>Electrification dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=41">
+<link rel="stylesheet" href="assets/dash.css?v=1">
 </head>
 <body>
-<div id="grain" aria-hidden="true"></div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-table-2" viewBox="0 0 24 24"><path d="M3 9h18" /> <path d="M9 3v18" /> <rect x="3" y="3" width="18" height="18" rx="2" /></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol><symbol id="i-globe-2" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" /> <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" /> <path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" /> <circle cx="12" cy="12" r="10" /></symbol><symbol id="i-plug-zap" viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /> <path d="m2 22 3-3" /> <path d="M7.5 13.5 10 11" /> <path d="M10.5 16.5 13 14" /> <path d="m18 3-4 4h6l-4 4" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="i-trending-down" viewBox="0 0 24 24"><path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></symbol>
-<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol></svg>
-
-<div class="shell">
-  <aside class="side">
-    <a class="brand" href="https://electrifysimon.github.io/electrify-planning/">
-      <span class="mark" aria-hidden="true">EP</span>
-      <span class="brand-name">Electrification</span>
-    </a>
-    <p class="side-kicker">2026</p>
-    <nav class="sidenav" aria-label="Report sections">
-      <p class="navgroup">Report</p>
-      <a class="rail-item" href="#sec-1"><span class="rail-n">01</span> Demand profile concepts</a>
-      <a class="rail-item" href="#sec-2"><span class="rail-n">02</span> Different variants of visualisation</a>
-      <a class="rail-item" href="#sec-3"><span class="rail-n">03</span> Demand profile drivers</a>
-      <a class="rail-item" href="#sec-4"><span class="rail-n">04</span> Sectoral demand profile drivers and illustration</a>
-      <a class="rail-item" href="#sec-5"><span class="rail-n">05</span> The need for accurate representation in energy planning models</a>
-      <a class="rail-item" href="#sec-6"><span class="rail-n">06</span> Challenges and innovative ways of addressing them</a>
-      <a class="rail-item" href="#sec-7"><span class="rail-n">07</span> Recommendations</a>
-    </nav>
-    <div class="side-foot">
-      <button class="sidebtn" id="dl2"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span class="cta-t">Download data</span></button>
-      <a class="sidebtn" href="https://electrifysimon.github.io/electrify-planning/"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back to the report</a>
-    </div>
+<div class="dash">
+  <aside class="drail" aria-label="Sections">
+    <div class="dbrand"><span class="dk">Dashboard</span><span class="dt">Planning for electrification</span></div>
+      <button class="tab on" data-view="v1"><span class="rn">01</span>Profile concepts</button>
+      <button class="tab" data-view="v2"><span class="rn">02</span>Visualisations</button>
+      <button class="tab" data-view="v3"><span class="rn">03</span>Demand drivers</button>
+      <button class="tab" data-view="v4"><span class="rn">04</span>Sectors</button>
+      <button class="tab" data-view="v5"><span class="rn">05</span>Planning models</button>
+      <button class="tab" data-view="v6"><span class="rn">06</span>Challenges</button>
   </aside>
+  <div class="dstage">
+    <header class="dbar">
+      <div class="dbar-l"><span class="dbar-k">Electricity demand profiles</span><span class="dbar-s">Seven views, one dataset. Germany, California, Denmark, Belgium and the EU-27.</span></div>
+      <div class="dkpi">
 
-  <div class="work">
-    <a class="brand-m" href="https://electrifysimon.github.io/electrify-planning/"><span class="mark" aria-hidden="true">EP</span><span class="brand-name">Electrification</span></a>
-    <header class="topbar">
-      <div class="crumbs">
-        <h1>Planning for Electrification Dashboard</h1>
-        <p class="kicker">Demand profiles</p>
-      </div>
-      <div class="top-actions">
-        <button class="cmdk" id="cmdk" aria-label="Search views and actions">
-          <svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg>
-          <span class="cmdk-t">Search views and actions</span><kbd>&#8984;K</kbd>
-        </button>
-        <button class="themebtn" id="theme" aria-label="Switch to dark theme">
-          <span id="theme-i" aria-hidden="true"><svg class="ic"><use href="#i-moon"></use></svg></span><span id="theme-t">Dark</span>
-        </button>
-        <button class="cta" id="dl"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>Download data</button>
-      </div>
-    </header>
-    <nav class="sidenav-m" aria-label="Views">
-      <button class="tab rail-item is-active" data-screen="overview" role="tab" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"></use></svg>Overview</button>
-      <button class="tab rail-item" data-screen="profiles" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-activity"></use></svg>Profiles</button>
-      <button class="tab rail-item" data-screen="buildings" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg>Buildings</button>
-      <button class="tab rail-item" data-screen="transport" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-plug-zap"></use></svg>Transport</button>
-      <button class="tab rail-item" data-screen="industry" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-cpu"></use></svg>Industry</button>
-      <button class="tab rail-item" data-screen="planning" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-gauge"></use></svg>Planning</button>
-      <button class="tab rail-item" data-screen="method" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-table-2"></use></svg>Method</button>
-    </nav>
-
-  <main>
-        <section class="kpi-band" aria-label="Headline numbers">
       <div class="kpi"><p class="t">Electricity share, 2024</p><p class="v">23%</p><p class="s">of final energy consumption</p></div>
       <div class="kpi"><p class="t">Share by 2035</p><p class="v">35%</p><p class="s">with current pledges</p></div>
       <div class="kpi"><p class="t">1.5C Scenario, 2050</p><p class="v">54%</p><p class="s">of final energy consumption</p></div>
       <div class="kpi"><p class="t">VRE share, Germany 2024</p><p class="v">40%</p><p class="s">of total electricity demand</p></div>
       <div class="kpi"><p class="t">Lowest residual demand</p><p class="v">1.7 GW</p><p class="s">Germany, best hour of 2024</p></div>
       <div class="kpi"><p class="t">EU-27 flexibility, 2030</p><p class="v">164 / 130</p><p class="s">GW upward / downward</p></div>
-    </section>
-
-    <section class="rep-sec" id="sec-1">
-      <p class="sec-num">01</p>
-      <p class="sec-kicker">Demand profile concepts</p>
-      <h2>Electricity demand varies across daily, weekly, seasonal and annual time scales.</h2>
-      <p class="lede">A demand profile is the hourly shape behind an annual total. Supply has to match it in every hour, so the shape decides how much capacity a system needs, not the annual number.</p>
-      <div class="row">
-<article class="panel full">
-          <h3 data-head="fig1"></h3>
-          <p class="unit" data-unit="fig1"></p>
-          <div class="plot" id="chart-fig1"></div>
-          <p class="cite" data-source="fig1"></p>
-        </article>
+    
       </div>
-      <details class="see-more">
-        <summary>See more</summary>
-        <ul>
-          <li>Electricity demand profiles, also referred to as load profiles or load curves, represent the variation in electricity consumption over time.</li>
-          <li>Supply needs to match demand at all times, so profiles matter for real-time operation and for long-term planning.</li>
-          <li>Higher peaks and troughs in the profile require more investment in flexibility options, which need to be planned well in advance.</li>
-        </ul>
-      </details>
-    </section>
-    <section class="rep-sec" id="sec-2">
-      <p class="sec-num">02</p>
-      <p class="sec-kicker">Different variants of visualisation</p>
-      <h2>The same year of demand can be read as a curve, a duration curve, a heat map or a residual load. Each answers a different planning question.</h2>
-      <p class="lede">A line chart shows when the peak arrives, a duration curve shows how long it lasts, and a residual curve shows what wind and solar leave for the rest of the fleet to serve.</p>
-      <div class="row">
-<article class="panel">
-          <h3 data-head="fig2"></h3>
-          <p class="unit" data-unit="fig2"></p>
-          <div class="plot" id="chart-fig2"></div>
-          <p class="cite" data-source="fig2"></p>
-        </article>
-<article class="panel">
-          <h3>Solar fills the middle of the day and wind runs through the night, so a summer week is carried by the two together</h3>
-          <p class="unit">Hourly load, wind and solar (GW), one summer week, Germany.</p>
-          <div class="plot" id="chart-fig7"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <div class="row">
-<article class="panel">
-          <h3>Demand lifts across the whole year in winter, and every day carries a breakfast shoulder and an evening plateau</h3>
-          <p class="unit">Mean hourly demand (GW) by month and hour of day, Germany, 2024.</p>
-          <div class="plot" id="chart-heat"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <div class="row">
-<article class="panel">
-          <h3>Weekends never reach the weekday morning peak, so the working week sets the capacity requirement</h3>
-          <p class="unit">Mean hourly demand (GW), weekdays against weekends, Germany, 2024.</p>
-          <div class="plot" id="chart-weekend"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <div class="row">
-<article class="panel full">
-          <h3 data-head="fig4"></h3>
-          <p class="unit" data-unit="fig4"></p>
-          <div class="plot" id="chart-fig4"></div>
-          <p class="cite" data-source="fig4"></p>
-        </article>
-<article class="panel">
-          <h3 data-head="fig17"></h3>
-          <p class="unit" data-unit="fig17"></p>
-          <div class="plot" id="chart-fig17"></div>
-          <p class="cite" data-source="fig17"></p>
-        </article>
-      </div>
-      <details class="see-more">
-        <summary>See more</summary>
-        <ul>
-          <li>Figure 1 and Figure 2 in the report show the German year and a representative summer week.</li>
-          <li>Figure 3 gives the load duration curve and the residual load duration curve for Germany in 2024.</li>
-          <li>Figure 4 is the California duck curve, first identified by CAISO in 2013.</li>
-        </ul>
-      </details>
-    </section>
-    <section class="rep-sec" id="sec-3">
-      <p class="sec-num">03</p>
-      <p class="sec-kicker">Demand profile drivers</p>
-      <h2>The clean energy transition is driving changes to the temporal profiles of electricity demand.</h2>
-      <p class="lede">Technological choice, social and behavioural factors, flexibility and climate set the shape, and each end-use sector weights them differently.</p>
-      <div class="row">
-<article class="panel">
-          <h3 data-head="fig5"></h3>
-          <p class="unit" data-unit="fig5"></p>
-          <div class="plot" id="chart-fig5"></div>
-          <p class="cite" data-source="fig5"></p>
-        </article>
-      </div>
-      <details class="see-more">
-        <summary>See more</summary>
-        <ul>
-          <li>Buildings: electrified heating and cooling bring higher weather-sensitive daily and seasonal peaks unless residential flexibility scales.</li>
-          <li>Transport: electric vehicles add a flexible but potentially peak-amplifying load, sensitive to charging behaviour and smart charging.</li>
-          <li>Industry: profiles may stay relatively flat, with greater ability to turn up and down and absorb low-cost VRE.</li>
-          <li>Cross-sector: planners need the aggregate flexibility potential across the system over different time scales.</li>
-        </ul>
-      </details>
-    </section>
-    <section class="rep-sec" id="sec-4">
-      <p class="sec-num">04</p>
-      <p class="sec-kicker">Sectoral demand profile drivers and illustration</p>
-      <h2>Buildings, transport and industry each carry a different curve, and the difference survives aggregation.</h2>
-      <p class="lede">A building responds to weather and tariffs, a vehicle to when it is plugged in, and a plant to its production schedule. The report illustrates each with annex figures.</p>
-      <div class="row">
-<article class="panel">
-          <h3>Steel sets the base of the industrial day and other industry sets the evening, so the total tracks the shift pattern</h3>
-          <p class="unit">Hourly load by segment (MW), composite plant.</p>
-          <div class="plot" id="chart-fig8"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <h3 class="secsub">Buildings</h3>
-      <div class="row">
-<article class="panel">
-          <h3 data-head="fig14"></h3>
-          <p class="unit" data-unit="fig14"></p>
-          <div class="plot" id="chart-fig14"></div>
-          <p class="cite" data-source="fig14"></p>
-        </article>
-<article class="panel">
-          <h3>Offices peak at two in the afternoon and homes at nine at night, so one city carries two peaks from the same building stock</h3>
-          <p class="unit">Normalised weekday load (per unit), one residential and one commercial building, Malaysia, 2011.</p>
-          <div class="plot" id="chart-fig16"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <div class="row">
-<article class="panel">
-          <h3 data-head="fig13"></h3>
-          <p class="unit" data-unit="fig13"></p>
-          <div class="plot" id="chart-fig13"></div>
-          <p class="cite" data-source="fig13"></p>
-        </article>
-<article class="panel">
-          <h3 data-head="fig18"></h3>
-          <p class="unit" data-unit="fig18"></p>
-          <div class="plot" id="chart-fig18"></div>
-          <p class="cite" data-source="fig18"></p>
-        </article>
-      </div>
-      <div class="row">
-<article class="panel">
-          <h3>Household load at eight in the evening falls 46% between 2019 and 2050, and almost all of it comes out of lighting</h3>
-          <p class="unit">Hourly household load (index, 1 = the 2019 evening peak), eight appliances, 2019 against 2050.</p>
-          <div class="plot" id="chart-fig15"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-<article class="panel">
-          <h3>Above 25 °C every extra degree of heat adds air conditioning load, and the response is close to linear</h3>
-          <p class="unit">Daily air conditioning demand (TWh) against daily maximum temperature (°C), India, 2050s.</p>
-          <div class="plot" id="chart-actemp"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <div class="row">
-<article class="panel">
-          <h3>Air conditioning arrives as a summer block and carries 43% of demand on the hottest day</h3>
-          <p class="unit">Air conditioning demand (TWh) and its share of daily demand (%), by month, India, 2050s.</p>
-          <div class="plot" id="chart-acyear"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <h3 class="secsub">Transport</h3>
-      <div class="row">
-<article class="panel">
-          <h3 data-head="fig19"></h3>
-          <p class="unit" data-unit="fig19"></p>
-          <div class="plot" id="chart-fig19"></div>
-          <p class="cite" data-source="fig19"></p>
-        </article>
-<article class="panel">
-          <h3>Passenger cars put 43% of their charging into the evening peak while two- and three-wheelers put 17%, so the car fleet is the one that sets the peak</h3>
-          <p class="unit">Share of daily charging between 17:00 and 21:00 (%), by vehicle class.</p>
-          <div class="plot" id="chart-evpeak"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <div class="row">
-<article class="panel">
-          <h3>Added together, the five classes still produce one evening spike, so managed charging has a single window to work with</h3>
-          <p class="unit">Stacked charging profile by vehicle class (index, 1 = each class peak), 24 hours.</p>
-          <div class="plot" id="chart-evtotal"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <h3 class="secsub">Industry</h3>
-      <div class="row">
-<article class="panel">
-          <h3 data-head="fig23"></h3>
-          <p class="unit" data-unit="fig23"></p>
-          <div class="plot" id="chart-fig23"></div>
-          <p class="cite" data-source="fig23"></p>
-        </article>
-<article class="panel">
-          <h3>Cement runs flat while steel and chemicals peak at shift change, so industrial electrification moves the profile in different directions</h3>
-          <p class="unit">Hourly load as a percentage of each sector's own peak.</p>
-          <div class="plot" id="chart-indnorm"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <div class="row">
-<article class="panel">
-          <h3>Machine drives run flat, process heating ramps with production, and HVAC drops at weekends, so one site holds three different loads</h3>
-          <p class="unit">Normalised hourly load by end use, weekday against weekend.</p>
-          <div class="plot" id="chart-fig12"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-<article class="panel">
-          <h3>Steel and chemicals still burn coal, while machinery and non-ferrous metals already run mostly on electricity</h3>
-          <p class="unit">Final energy by fuel (PJ) and electrification rate (%), manufacturing subsectors.</p>
-          <div class="plot" id="chart-fig22"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <div class="row">
-<article class="panel">
-          <h3>A cement kiln holds its load through the day, which makes it a candidate for a flat, always-on supply contract</h3>
-          <p class="unit">Electricity load (MW), cement plant, 45-minute readings.</p>
-          <div class="plot" id="chart-fig24"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <details class="see-more">
-        <summary>See more</summary>
-        <ul>
-          <li>Buildings: Figure 14 heat pumps in Lower Saxony, Figure 16 residential and commercial profiles in Malaysia, Figure 13 air conditioning in India, Figure 18 data centres by use case.</li>
-          <li>Transport: Figure 19 EV charging by vehicle use case, and the aggregate evening peak.</li>
-          <li>Industry: Figure 23 EU industrial load curve, and the normalised process profiles.</li>
-          <li>Figure 17 shows Danish household consumption by hour, where dynamic tariffs and smart meters cut the 18:00 share by one percentage point between 2021 and 2023.</li>
-        </ul>
-      </details>
-    </section>
-    <section class="rep-sec" id="sec-5">
-      <p class="sec-num">05</p>
-      <p class="sec-kicker">The need for accurate representation in energy planning models</p>
-      <h2>In long-term planning, the alignment between VRE supply and demand profiles ensures the accurate representation of the value of low-cost VRE.</h2>
-      <p class="lede">Profiles enter the model as a limited set of hours. The compression decides the capacity credit given to wind and solar, and with it the generation mix and the system cost.</p>
-      <div class="row">
-<article class="panel">
-          <h3 data-head="fig3ldc"></h3>
-          <p class="unit" data-unit="fig3ldc"></p>
-          <div class="plot" id="chart-fig3ldc"></div>
-          <p class="cite" data-source="fig3ldc"></p>
-        </article>
-<article class="panel">
-          <h3>Residual demand climbs fastest in the late afternoon, and that hour sets the ramping capacity the system needs</h3>
-          <p class="unit">Hour-on-hour change in residual demand (GW), California, 21 June 2024.</p>
-          <div class="plot" id="chart-ramp"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
-        </article>
-      </div>
-      <details class="see-more">
-        <summary>See more</summary>
-        <ul>
-          <li>Demand data are developed hourly and then approximated to keep modelling tractable, usually as representative days or weeks.</li>
-          <li>Long-term models commonly use 10 to 64 time slices to represent all hours of the year.</li>
-          <li>IRENA built an algorithm for the Continental Master Plan for Africa that keeps the annual peak in its own slice, with the extra demand removed proportionately from the rest.</li>
-        </ul>
-      </details>
-          <div class="row">
+    </header>
+    <main class="views">
+    <section class="view on" id="v1">
+      <h1 class="view-title">Electricity demand varies across daily, weekly, seasonal and annual time scales.</h1>
+      <div class="vgrid">
         <article class="panel full">
-          <h3>Three slices a day keep the weekly shape and lose the hourly detail, which is the trade every long-term model makes</h3>
-          <p class="unit">Gigawatts, hourly, one summer week in Germany; right panel averaged over 00 to 06, 07 to 18 and 19 to 24 hours.</p>
-          <div class="plot" id="chart-fig7slice"></div>
-          <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi, Figure 7.</p>
-        </article>
+                  <h3 data-head="fig1"></h3>
+                  <p class="unit" data-unit="fig1"></p>
+                  <div class="plot" id="chart-fig1"></div>
+                  <p class="cite" data-source="fig1"></p>
+                </article>
       </div>
-</section>
-    <section class="rep-sec" id="sec-6">
-      <p class="sec-num">06</p>
-      <p class="sec-kicker">Challenges and innovative ways of addressing them</p>
-      <h2>Modellers often scale a historical profile by projected demand, and that shortcut hides the load that sets the peak.</h2>
-      <p class="lede">Overestimating the peak buys capacity that sits idle. Underestimating it produces loss of load and price spikes. Both are avoidable if the profile is built from end uses and tested across a range.</p>
-
-      <details class="see-more">
-        <summary>See more</summary>
-        <ul>
-          <li>Over-investment leaves underutilised generators, curtailment and stranded assets, and consumers pay for them.</li>
-          <li>Under-investment produces generation shortages, loss of load and a surge in prices across hours.</li>
-          <li>Testing a range of profiles supports robust investment plans, tariffs, procurement strategies and interconnection timelines.</li>
-        </ul>
-      </details>
-          <div class="row">
-        <article class="panel full">
-          <h3>Los Angeles builds the profile from the bottom up, and the evening peak survives every scenario</h3>
-          <p class="unit">Hourly electricity by end use (MW), LA100 2045, moderate scenario, fall day and peak day.</p>
-          <div class="plot" id="chart-fig10"></div>
-          <p class="cite">Source: NREL (2021), Los Angeles 100% Renewable Energy Study, Figure 10 of the report.</p>
-        </article>
-        <article class="panel full">
-          <h3>Belgium starts from the historical curve and adds electrification, climate and flexibility on top of it</h3>
-          <p class="unit">National load (GW) by hour across one week, historical normal against climate-adjusted and three flexibility variants.</p>
-          <div class="plot" id="chart-fig11"></div>
-          <p class="cite">Source: Elia Group (2022a), Figure 11 of the report. Illustrative values.</p>
-        </article>
-      </div>
-</section>
-    <section class="rep-sec" id="sec-7">
-      <p class="sec-num">07</p>
-      <p class="sec-kicker">Recommendations</p>
-      <h2>Recommendations for long-term planners.</h2>
-      <p class="lede">Models should not depend on historical trends. Future profiles should account for emerging end uses and for the influence of demand-side flexibility.</p>
-      <ol class="steps">
-        <li><span class="step-num">01</span><div><h3>Replace static projections with bottom-up approaches</h3><p>Aggregate future profiles by sector at minimum, and by end use where data allow.</p></div></li>
-        <li><span class="step-num">02</span><div><h3>Represent flexible demand as a resource</h3><p>Split each profile into flexible and inflexible parts, then let the optimisation dispatch the flexible share.</p></div></li>
-        <li><span class="step-num">03</span><div><h3>Use international literature and open databases</h3><p>Where national data are thin, take proxies from the literature and validate the assumptions with stakeholders.</p></div></li>
-        <li><span class="step-num">04</span><div><h3>Use literature estimates of flexibility</h3><p>Build alternate flexible profiles for scenario analysis from published flexibility estimates.</p></div></li>
-        <li><span class="step-num">05</span><div><h3>Model a range of demand profiles</h3><p>Run sensitivities across weather years and electrification futures to test resource adequacy, flexibility needs and cost.</p></div></li>
-      </ol>
-      <details class="see-more">
-        <summary>See more</summary>
-        <ul>
-          <li>A sixth, advanced recommendation covers statistical approaches and data-driven algorithms, outlined in Box 9 of the report.</li>
-        </ul>
-      </details>
     </section>
-  </main>
+    <section class="view" id="v2">
+      <h1 class="view-title">The same year of demand can be read as a curve, a duration curve, a heat map or a residual load. Each answers a different planning question.</h1>
+      <div class="vgrid">
+        <article class="panel">
+                  <h3 data-head="fig2"></h3>
+                  <p class="unit" data-unit="fig2"></p>
+                  <div class="plot" id="chart-fig2"></div>
+                  <p class="cite" data-source="fig2"></p>
+                </article>
+        <article class="panel">
+                  <h3>Solar fills the middle of the day and wind runs through the night, so a summer week is carried by the two together</h3>
+                  <p class="unit">Hourly load, wind and solar (GW), one summer week, Germany.</p>
+                  <div class="plot" id="chart-fig7"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel">
+                  <h3>Demand lifts across the whole year in winter, and every day carries a breakfast shoulder and an evening plateau</h3>
+                  <p class="unit">Mean hourly demand (GW) by month and hour of day, Germany, 2024.</p>
+                  <div class="plot" id="chart-heat"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel">
+                  <h3>Weekends never reach the weekday morning peak, so the working week sets the capacity requirement</h3>
+                  <p class="unit">Mean hourly demand (GW), weekdays against weekends, Germany, 2024.</p>
+                  <div class="plot" id="chart-weekend"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel full">
+                  <h3 data-head="fig4"></h3>
+                  <p class="unit" data-unit="fig4"></p>
+                  <div class="plot" id="chart-fig4"></div>
+                  <p class="cite" data-source="fig4"></p>
+                </article>
+        <article class="panel">
+                  <h3 data-head="fig17"></h3>
+                  <p class="unit" data-unit="fig17"></p>
+                  <div class="plot" id="chart-fig17"></div>
+                  <p class="cite" data-source="fig17"></p>
+                </article>
+      </div>
+    </section>
+    <section class="view" id="v3">
+      <h1 class="view-title">The clean energy transition is driving changes to the temporal profiles of electricity demand.</h1>
+      <div class="vgrid">
+        <article class="panel">
+                  <h3 data-head="fig5"></h3>
+                  <p class="unit" data-unit="fig5"></p>
+                  <div class="plot" id="chart-fig5"></div>
+                  <p class="cite" data-source="fig5"></p>
+                </article>
+      </div>
+    </section>
+    <section class="view" id="v4">
+      <h1 class="view-title">Buildings, transport and industry each carry a different curve, and the difference survives aggregation.</h1>
+      <div class="vgrid">
+        <article class="panel">
+                  <h3>Steel sets the base of the industrial day and other industry sets the evening, so the total tracks the shift pattern</h3>
+                  <p class="unit">Hourly load by segment (MW), composite plant.</p>
+                  <div class="plot" id="chart-fig8"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel">
+                  <h3 data-head="fig14"></h3>
+                  <p class="unit" data-unit="fig14"></p>
+                  <div class="plot" id="chart-fig14"></div>
+                  <p class="cite" data-source="fig14"></p>
+                </article>
+        <article class="panel">
+                  <h3>Offices peak at two in the afternoon and homes at nine at night, so one city carries two peaks from the same building stock</h3>
+                  <p class="unit">Normalised weekday load (per unit), one residential and one commercial building, Malaysia, 2011.</p>
+                  <div class="plot" id="chart-fig16"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel">
+                  <h3 data-head="fig13"></h3>
+                  <p class="unit" data-unit="fig13"></p>
+                  <div class="plot" id="chart-fig13"></div>
+                  <p class="cite" data-source="fig13"></p>
+                </article>
+        <article class="panel">
+                  <h3 data-head="fig18"></h3>
+                  <p class="unit" data-unit="fig18"></p>
+                  <div class="plot" id="chart-fig18"></div>
+                  <p class="cite" data-source="fig18"></p>
+                </article>
+        <article class="panel">
+                  <h3>Household load at eight in the evening falls 46% between 2019 and 2050, and almost all of it comes out of lighting</h3>
+                  <p class="unit">Hourly household load (index, 1 = the 2019 evening peak), eight appliances, 2019 against 2050.</p>
+                  <div class="plot" id="chart-fig15"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel">
+                  <h3>Above 25 °C every extra degree of heat adds air conditioning load, and the response is close to linear</h3>
+                  <p class="unit">Daily air conditioning demand (TWh) against daily maximum temperature (°C), India, 2050s.</p>
+                  <div class="plot" id="chart-actemp"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel">
+                  <h3>Air conditioning arrives as a summer block and carries 43% of demand on the hottest day</h3>
+                  <p class="unit">Air conditioning demand (TWh) and its share of daily demand (%), by month, India, 2050s.</p>
+                  <div class="plot" id="chart-acyear"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel">
+                  <h3 data-head="fig19"></h3>
+                  <p class="unit" data-unit="fig19"></p>
+                  <div class="plot" id="chart-fig19"></div>
+                  <p class="cite" data-source="fig19"></p>
+                </article>
+        <article class="panel">
+                  <h3>Passenger cars put 43% of their charging into the evening peak while two- and three-wheelers put 17%, so the car fleet is the one that sets the peak</h3>
+                  <p class="unit">Share of daily charging between 17:00 and 21:00 (%), by vehicle class.</p>
+                  <div class="plot" id="chart-evpeak"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel">
+                  <h3>Added together, the five classes still produce one evening spike, so managed charging has a single window to work with</h3>
+                  <p class="unit">Stacked charging profile by vehicle class (index, 1 = each class peak), 24 hours.</p>
+                  <div class="plot" id="chart-evtotal"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel">
+                  <h3 data-head="fig23"></h3>
+                  <p class="unit" data-unit="fig23"></p>
+                  <div class="plot" id="chart-fig23"></div>
+                  <p class="cite" data-source="fig23"></p>
+                </article>
+        <article class="panel">
+                  <h3>Cement runs flat while steel and chemicals peak at shift change, so industrial electrification moves the profile in different directions</h3>
+                  <p class="unit">Hourly load as a percentage of each sector's own peak.</p>
+                  <div class="plot" id="chart-indnorm"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel">
+                  <h3>Machine drives run flat, process heating ramps with production, and HVAC drops at weekends, so one site holds three different loads</h3>
+                  <p class="unit">Normalised hourly load by end use, weekday against weekend.</p>
+                  <div class="plot" id="chart-fig12"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel">
+                  <h3>Steel and chemicals still burn coal, while machinery and non-ferrous metals already run mostly on electricity</h3>
+                  <p class="unit">Final energy by fuel (PJ) and electrification rate (%), manufacturing subsectors.</p>
+                  <div class="plot" id="chart-fig22"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel">
+                  <h3>A cement kiln holds its load through the day, which makes it a candidate for a flat, always-on supply contract</h3>
+                  <p class="unit">Electricity load (MW), cement plant, 45-minute readings.</p>
+                  <div class="plot" id="chart-fig24"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+      </div>
+    </section>
+    <section class="view" id="v5">
+      <h1 class="view-title">In long-term planning, the alignment between VRE supply and demand profiles ensures the accurate representation of the value of low-cost VRE.</h1>
+      <div class="vgrid">
+        <article class="panel">
+                  <h3 data-head="fig3ldc"></h3>
+                  <p class="unit" data-unit="fig3ldc"></p>
+                  <div class="plot" id="chart-fig3ldc"></div>
+                  <p class="cite" data-source="fig3ldc"></p>
+                </article>
+        <article class="panel">
+                  <h3>Residual demand climbs fastest in the late afternoon, and that hour sets the ramping capacity the system needs</h3>
+                  <p class="unit">Hour-on-hour change in residual demand (GW), California, 21 June 2024.</p>
+                  <div class="plot" id="chart-ramp"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi.</p>
+                </article>
+        <article class="panel full">
+                  <h3>Three slices a day keep the weekly shape and lose the hourly detail, which is the trade every long-term model makes</h3>
+                  <p class="unit">Gigawatts, hourly, one summer week in Germany; right panel averaged over 00 to 06, 07 to 18 and 19 to 24 hours.</p>
+                  <div class="plot" id="chart-fig7slice"></div>
+                  <p class="cite">Source: IRENA (2026), Planning for electrification with renewables: The evolving role of electricity demand profiles, International Renewable Energy Agency, Abu Dhabi, Figure 7.</p>
+                </article>
+      </div>
+    </section>
+    <section class="view" id="v6">
+      <h1 class="view-title">Modellers often scale a historical profile by projected demand, and that shortcut hides the load that sets the peak.</h1>
+      <div class="vgrid">
+        <article class="panel full">
+                  <h3>Los Angeles builds the profile from the bottom up, and the evening peak survives every scenario</h3>
+                  <p class="unit">Hourly electricity by end use (MW), LA100 2045, moderate scenario, fall day and peak day.</p>
+                  <div class="plot" id="chart-fig10"></div>
+                  <p class="cite">Source: NREL (2021), Los Angeles 100% Renewable Energy Study, Figure 10 of the report.</p>
+                </article>
+        <article class="panel full">
+                  <h3>Belgium starts from the historical curve and adds electrification, climate and flexibility on top of it</h3>
+                  <p class="unit">National load (GW) by hour across one week, historical normal against climate-adjusted and three flexibility variants.</p>
+                  <div class="plot" id="chart-fig11"></div>
+                  <p class="cite">Source: Elia Group (2022a), Figure 11 of the report. Illustrative values.</p>
+                </article>
+      </div>
+    </section>
+    </main>
   </div>
 </div>
-
-<div class="pal" id="pal" hidden>
-  <div class="pal-back" data-close></div>
-  <div class="pal-sheet" role="dialog" aria-modal="true" aria-label="Command palette">
-    <div class="pal-in">
-      <svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg>
-      <label class="sr-only" for="pal-q">Search views and actions</label>
-      <input id="pal-q" type="text" placeholder="Jump to a view or run an action" aria-label="Search views and actions" autocomplete="off" spellcheck="false">
-    </div>
-    <ul class="pal-list" id="pal-list"></ul>
-    <div class="pal-foot"><span>&#8593;&#8595; move</span><span>&#8629; open</span><span>Esc close</span></div>
-  </div>
-</div>
-
 <script src="assets/echarts.min.js"></script>
 <script src="assets/data.js?v=37"></script>
 <script src="assets/avril_extra.js?v=37"></script>
-<script src="assets/chrome.js?v=37"></script>
-<script src="assets/app.js?v=46"></script>
+<script src="assets/app.js?v=49"></script>
 <script src="assets/derived.js?v=37"></script>
 <script src="assets/avril-figures.js?v=2"></script>
 <script src="assets/charts2.js?v=44"></script>
 <script src="assets/palette.js?v=37"></script>
-<script src="assets/mount.js"></script>
-<footer class="site-foot"><span>Planning for electrification with renewables, December 2026</span><a href="credits.html" onclick="this.href='credits.html?theme='+(document.documentElement.dataset.theme==='dark'?'dark':'light')">Credits</a></footer>
-<script>
-(function(){
-  var pairs=[['chart-fig2','fig2'],['chart-fig13','fig13'],['chart-fig14','fig14'],['chart-fig17','fig17'],['chart-fig18','fig18'],['chart-fig19','fig19'],['chart-fig23','fig23'],['chart-fig3ldc','fig3ldc']];
-  function go(){ if(!window.__DASH_MOUNT) return; if(window.__DASH_FILL) window.__DASH_FILL(); pairs.forEach(function(p){ try{window.__DASH_MOUNT(p[0],p[1]);}catch(e){} }); }
-  document.addEventListener('DOMContentLoaded', function(){ setTimeout(go,400); setTimeout(go,1200); });
-})();
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  document.querySelectorAll('.rep-sec').forEach(function(s){
-    var p = s.querySelectorAll('.panel');
-    if (p.length % 2 === 1) p[p.length-1].classList.add('span-all');
-  });
-});
-</script>
+<script src="assets/mount.js?v=2"></script>
+<script src="assets/dash.js?v=1"></script>
 </body>
 </html>

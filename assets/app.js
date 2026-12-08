@@ -147,12 +147,16 @@
           formatter: function (v) { var m = parseInt(v.slice(5, 7), 10) - 1; return MON[m]; } },
         splitLine: { show: false } });
       o.yAxis = axisCommon({ type: 'value', scale: true });
+      var roll = av.map(function (_, i, arr) {
+        var a = Math.max(0, i - 3), b = Math.min(arr.length, i + 4), sl = arr.slice(a, b);
+        return +(sl.reduce(function (x, y) { return x + y; }, 0) / sl.length).toFixed(1);
+      });
       o.series = [
         { name: 'Daily low', type: 'line', stack: 'band', data: lo, symbol: 'none',
           lineStyle: { opacity: 0 }, areaStyle: { opacity: 0 }, silent: true, legendHoverLink: false },
-        { name: 'Daily range', type: 'line', stack: 'band', data: span, symbol: 'none',
-          lineStyle: { opacity: 0 }, areaStyle: { color: 'rgba(0,115,167,.18)' }, silent: true, legendHoverLink: false },
-        line('Daily mean', av, 0, { lineStyle: { width: 1.8, color: PALETTE[0] }, symbol: 'none' })
+        { name: 'Daily high minus low', type: 'line', stack: 'band', data: span, symbol: 'none',
+          lineStyle: { opacity: 0 }, areaStyle: { color: 'rgba(0,115,167,.07)' }, silent: true, legendHoverLink: false },
+        line('Seven-day mean', roll, 0, { lineStyle: { width: 3, color: PALETTE[0] }, symbol: 'none' })
       ];
       o.legend.show = false;
       o.grid.bottom = 30;
