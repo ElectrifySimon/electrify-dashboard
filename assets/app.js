@@ -460,4 +460,6 @@
       }
     });
   });
+  window.__DASH_MOUNT = mount;
+  window.__DASH_FILL = fillMeta;
 })();
