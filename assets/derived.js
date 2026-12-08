@@ -83,8 +83,10 @@
         axisLine: { lineStyle: { color: '#cbd5e1' } }, axisLabel: { color: MUTED, fontSize: 10, interval: 3 } },
       yAxis: { type: 'category', data: MON, axisTick: { show: false },
         axisLine: { show: false }, axisLabel: { color: MUTED, fontSize: 10.5 } },
-      visualMap: { min: 45, max: 70, calculable: false, orient: 'vertical', right: 4, top: 'center',
-        itemWidth: 10, itemHeight: 120, textStyle: { color: MUTED, fontSize: 10 },
+      grid: { left: (window.innerWidth < 720 ? 36 : 46), right: (window.innerWidth < 720 ? 34 : 18),
+        top: 18, bottom: (window.innerWidth < 720 ? 34 : 64) },
+      visualMap: { min: 45, max: 70, calculable: false, orient: 'vertical', right: 2, top: 'center',
+        itemWidth: 9, itemHeight: (window.innerWidth < 720 ? 90 : 120), textStyle: { color: MUTED, fontSize: 9.5 },
         inRange: { color: ['#EFF2F5', '#C8D3E1', '#95ADC9', '#6F96BC', '#0073AB'] } },
       series: [{ type: 'heatmap', data: data, itemStyle: { borderColor: '#fff', borderWidth: 1 },
         emphasis: { itemStyle: { borderColor: INK, borderWidth: 1 } } }]
