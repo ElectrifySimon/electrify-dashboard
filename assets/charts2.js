@@ -234,12 +234,67 @@
     });
   }
 
+
+  function fig7slice() {
+    var rows = X.fig7.rows, cats = [], load = [], wind = [], solar = [];
+    rows.forEach(function (r, i) {
+      cats.push(DAYS[Math.floor(i / 24)] + ' ' + (i % 24) + 'h');
+      load.push(r[1]); wind.push(r[2]); solar.push(r[3]);
+    });
+    var B = [[0, 6], [7, 18], [19, 23]];
+    function approx(arr) {
+      var out = [];
+      for (var d = 0; d < 7; d++) {
+        B.forEach(function (b) {
+          var s = 0, c = 0, h;
+          for (h = b[0]; h <= b[1]; h++) { var v = arr[d * 24 + h]; if (v != null) { s += v; c++; } }
+          var m = c ? s / c : null;
+          for (h = b[0]; h <= b[1]; h++) out[d * 24 + h] = m == null ? null : +m.toFixed(2);
+        });
+      }
+      return out;
+    }
+    var AX = { type: 'category', data: cats, axisTick: { show: false },
+      axisLine: { lineStyle: { color: '#cbd5e1' } },
+      axisLabel: { color: MUTED, fontSize: 10.5, interval: function (i) { return i % 24 === 0; },
+        formatter: function (v, i) { return DAYS[i / 24] || ''; }, showMaxLabel: false } };
+    var AY = { type: 'value', name: 'GW', nameTextStyle: { color: MUTED, fontSize: 10 },
+      axisLine: { show: false }, axisTick: { show: false },
+      splitLine: { lineStyle: { color: '#eef2f6' } }, axisLabel: { color: MUTED, fontSize: 10.5 } };
+    function s(name, data, i, color, stepped) {
+      return { name: name, type: 'line', xAxisIndex: i, yAxisIndex: i, data: data,
+        symbol: 'none', smooth: stepped ? 0 : 0.16, step: stepped ? 'end' : false,
+        lineStyle: { width: 2, color: color }, itemStyle: { color: color } };
+    }
+    return {
+      animation: false,
+      title: [
+        { text: 'Actual demand, wind and solar', left: '2%', top: 0, textStyle: { fontSize: 11, color: MUTED, fontWeight: 600 } },
+        { text: 'Three time slices per day', left: '54%', top: 0, textStyle: { fontSize: 11, color: MUTED, fontWeight: 600 } }
+      ],
+      grid: [{ left: '7%', right: '52%', top: 36, bottom: 58 },
+             { left: '55%', right: '3%', top: 36, bottom: 58 }],
+      legend: legend(),
+      xAxis: [Object.assign({}, AX, { gridIndex: 0 }), Object.assign({}, AX, { gridIndex: 1 })],
+      yAxis: [Object.assign({}, AY, { gridIndex: 0 }), Object.assign({}, AY, { gridIndex: 1 })],
+      series: [
+        s('Demand', load, 0, ACC, false),
+        s('Wind', wind, 0, ACC3, false),
+        s('Solar', solar, 0, ACC2, false),
+        s('Demand (sliced)', approx(load), 1, ACC, true),
+        s('Wind (sliced)', approx(wind), 1, ACC3, true),
+        s('Solar (sliced)', approx(solar), 1, ACC2, true)
+      ]
+    };
+  }
+
   function D19() { return window.PLA_DATA.fig19; }
 
   var CHARTS = {
     'chart-fig7': fig7, 'chart-fig8': fig8, 'chart-fig12': fig12,
     'chart-fig16': fig16, 'chart-fig22': fig22, 'chart-fig24': fig24,
-    'chart-fig15': fig15, 'chart-evpeak': evPeak, 'chart-evtotal': evTotal
+    'chart-fig15': fig15, 'chart-evpeak': evPeak, 'chart-evtotal': evTotal,
+    'chart-fig7slice': fig7slice
   };
 
   window.__PLOT_BUILDERS = window.__PLOT_BUILDERS || {};
