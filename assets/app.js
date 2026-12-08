@@ -122,28 +122,38 @@
     var rows = c.rows;
 
     if (key === 'fig1') {
-      var dd = [], vv = [];
-      rows.forEach(function (r) { dd.push(r[0]); vv.push(r[1]); });
-      var step = 1460;
-      if (narrow()) {
-        var dv = [], dd2 = [];
-        for (var i = 0; i < vv.length; i += 24) {
-          var chunk = vv.slice(i, i + 24).filter(function (v) { return typeof v === 'number'; });
-          if (!chunk.length) continue;
-          dv.push(+(chunk.reduce(function (a, b) { return a + b; }, 0) / chunk.length).toFixed(1));
-          dd2.push(dd[i]);
-        }
-        vv = dv; dd = dd2; step = 61;
-      }
+      var byDay = {}, order = [];
+      rows.forEach(function (r) {
+        var v = r[1];
+        if (typeof v !== 'number') return;
+        var d = String(r[0]).slice(0, 10);
+        if (!byDay[d]) { byDay[d] = { mn: v, mx: v, sum: 0, n: 0 }; order.push(d); }
+        var g = byDay[d];
+        if (v < g.mn) g.mn = v;
+        if (v > g.mx) g.mx = v;
+        g.sum += v; g.n += 1;
+      });
+      var dd = order, lo = [], span = [], av = [];
+      order.forEach(function (d) {
+        var g = byDay[d];
+        lo.push(+g.mn.toFixed(1));
+        span.push(+(g.mx - g.mn).toFixed(1));
+        av.push(+(g.sum / g.n).toFixed(1));
+      });
       var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       o.xAxis = axisCommon({ type: 'category', boundaryGap: false, data: dd,
         axisLabel: { color: MUTED, fontSize: 11, hideOverlap: false,
-          interval: function (i) { return narrow() ? i % step === 0 : dd[i].slice(8, 10) === '01'; },
+          interval: function (i) { return dd[i].slice(8, 10) === '01'; },
           formatter: function (v) { var m = parseInt(v.slice(5, 7), 10) - 1; return MON[m]; } },
         splitLine: { show: false } });
       o.yAxis = axisCommon({ type: 'value', scale: true });
-      o.series = [line(narrow() ? 'Daily mean' : 'Demand', vv, 0,
-        { lineStyle: { width: narrow() ? 1.8 : 1.3, color: PALETTE[0] }, areaStyle: { color: 'rgba(0,115,167,.10)' } })];
+      o.series = [
+        { name: 'Daily low', type: 'line', stack: 'band', data: lo, symbol: 'none',
+          lineStyle: { opacity: 0 }, areaStyle: { opacity: 0 }, silent: true, legendHoverLink: false },
+        { name: 'Daily range', type: 'line', stack: 'band', data: span, symbol: 'none',
+          lineStyle: { opacity: 0 }, areaStyle: { color: 'rgba(0,115,167,.18)' }, silent: true, legendHoverLink: false },
+        line('Daily mean', av, 0, { lineStyle: { width: 1.8, color: PALETTE[0] }, symbol: 'none' })
+      ];
       o.legend.show = false;
       o.grid.bottom = 30;
     }
