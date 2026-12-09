@@ -15,7 +15,7 @@
     var o = {
       animationDuration: 420,
       textStyle: { fontFamily: 'Figtree, sans-serif', color: INK },
-      grid: { left: 46, right: 18, top: 18, bottom: 40, containLabel: false },
+      grid: window.innerWidth < 720 ? { left: 34, right: 8, top: 12, bottom: 30, containLabel: false } : { left: 46, right: 18, top: 18, bottom: 40, containLabel: false },
       tooltip: { trigger: 'axis', backgroundColor: '#0f172a', borderWidth: 0,
         textStyle: { color: '#fff', fontSize: 11.5 }, padding: [7, 10] },
       xAxis: { type: 'category', axisLine: { lineStyle: { color: '#cbd5e1', width: 1 } },
@@ -75,7 +75,7 @@
     return {
       animationDuration: 420,
       textStyle: { fontFamily: 'Figtree, sans-serif' },
-      grid: { left: 46, right: 76, top: 10, bottom: 34 },
+      grid: window.innerWidth < 720 ? { left: 34, right: 60, top: 10, bottom: 30 } : { left: 46, right: 76, top: 10, bottom: 34 },
       tooltip: { backgroundColor: '#0f172a', borderWidth: 0, textStyle: { color: '#fff', fontSize: 11.5 },
         formatter: function (p) { return MON[p.value[1]] + ', ' + p.value[0] + ':00<br>' + p.value[2] + ' GW'; } },
       xAxis: { type: 'category', data: (function () { var a = []; for (var i = 0; i < 24; i++) a.push(i); return a; })(),

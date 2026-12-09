@@ -11,7 +11,7 @@
     var o = {
       animationDuration: 420,
       textStyle: { fontFamily: 'Figtree, sans-serif', color: INK },
-      grid: { left: 46, right: 18, top: 22, bottom: 64 },
+      grid: window.innerWidth < 720 ? { left: 34, right: 8, top: 12, bottom: 30 } : { left: 46, right: 18, top: 22, bottom: 64 },
       tooltip: { trigger: 'axis', backgroundColor: '#0f172a', borderWidth: 0,
         textStyle: { color: '#fff', fontSize: 11.5 }, padding: [7, 10] },
       xAxis: { type: 'category', axisLine: { lineStyle: { color: '#cbd5e1', width: 1 } },
@@ -126,7 +126,7 @@
     return {
       animationDuration: 420,
       textStyle: { fontFamily: 'Figtree, sans-serif' },
-      grid: { left: 132, right: 44, top: 16, bottom: 44 },
+      grid: window.innerWidth < 720 ? { left: 74, right: 8, top: 10, bottom: 28 } : { left: 132, right: 44, top: 16, bottom: 44 },
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#0f172a',
         borderWidth: 0, textStyle: { color: '#fff', fontSize: 11 } },
       xAxis: { type: 'value', splitLine: { show: false }, axisLine: { show: false },
@@ -198,7 +198,7 @@
     return {
       animationDuration: 420,
       textStyle: { fontFamily: 'Figtree, sans-serif' },
-      grid: { left: 120, right: 34, top: 12, bottom: 34 },
+      grid: window.innerWidth < 720 ? { left: 72, right: 8, top: 10, bottom: 26 } : { left: 120, right: 34, top: 12, bottom: 34 },
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#0f172a',
         borderWidth: 0, textStyle: { color: '#fff', fontSize: 11.5 },
         formatter: function (p) { return p[0].name + ': ' + p[0].value + '% of daily charging between 17:00 and 21:00'; } },

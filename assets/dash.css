@@ -77,9 +77,12 @@ body { background: var(--bg); color: var(--ink); font-family: Figtree, system-ui
 .dbar .kpis .dkpi { display: grid; }
 
 @media (max-width: 430px) {
-  .dkpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dkpi .kpi .v { font-size: 17px; }
-  .drail .tab { font-size: 12px; padding: 8px; }
+  .dkpi { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; padding-bottom: 2px; }
+  .dkpi .kpi { flex: 0 0 158px; scroll-snap-align: start; padding: 9px 11px; }
+  .dkpi .kpi .v { font-size: 18px; }
+  .dkpi .kpi .l { font-size: 10px; line-height: 1.25; }
+  .drail { flex-wrap: nowrap; }
+  .drail .tab { font-size: 12px; padding: 8px 10px; }
 }
 
 /* ---- polish layer: rail depth, wash, card elevation (DashElectrify finish) ---- */
@@ -116,5 +119,17 @@ body { background: var(--bg); color: var(--ink); font-family: Figtree, system-ui
 @media (max-width: 720px) {
   .dash { grid-template-columns: 1fr; }
   .dbrand, .dfoot { display: none; }
-  .dnav { flex-direction: row; gap: 4px; }
+  .dnav { flex-direction: row; flex-wrap: nowrap; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* phone: house .tabs / .kpis grids must not win over these rows */
+@media (max-width: 720px) {
+  .drail .dnav.tabs { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 4px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .drail .dnav.tabs .tab { display: flex; flex-direction: row; align-items: center; gap: 6px;
+    flex: 0 0 auto; width: auto; height: auto; padding: 8px 11px; font-size: 12px; }
+  .drail { padding: 6px 10px 8px; }
+  .dstage .dbar .kpis .dkpi { display: flex; flex-wrap: nowrap; overflow-x: auto;
+    scroll-snap-type: x mandatory; gap: 8px; }
+  .dstage .dbar .kpis .dkpi .kpi { flex: 0 0 152px; scroll-snap-align: start; }
 }
