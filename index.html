@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Planning for electrification: demand profiles</title>
+<title>The peak moves to another hour, and capacity follows it</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/dash.css?v=24">
+<link rel="stylesheet" href="assets/dash.css?v=25">
 <link rel="stylesheet" href="assets/style.css?v=41">
 </head>
 <body>
@@ -18,14 +18,20 @@
       <div class="dname"><span class="dk">Demand profiles</span><span class="dt">Planning for electrification with renewables</span></div>
     </div>
     <nav class="dnav tabs" role="tablist" aria-label="Report sections">
-      <button class="tab on" role="tab" aria-selected="true" data-view="v1" title="Electrification changes when a country draws power, and that timing now enters the capacity decision."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>When demand arrives</button>
-      <button class="tab" role="tab" aria-selected="false" data-view="v2" title="Four groups of drivers set demand profiles, and each sector weights them differently."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>Demand drivers</button>
-      <button class="tab" role="tab" aria-selected="false" data-view="v3" title="A country's demand is a family of curves, and planning must cover the most demanding one."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3.5 0 3.5-9 7-9s3.5 9 7 9 3.5-5 4-5"/><path d="M3 20h18"/></svg>Family of curves</button>
-      <button class="tab" role="tab" aria-selected="false" data-view="v4" title="Wind and solar reduce residual demand to 1.7 GW at their best hour, while 99% of the year requires more than 10 GW."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a6 6 0 0 1 6-6h8"/><path d="M13 5.5 18.5 10 13 14.5"/><path d="M4 20h16"/></svg>Residual demand</button>
-      <button class="tab" role="tab" aria-selected="false" data-view="v5" title="Most long-term models compress a year of hours into 10 to 64 time slices, and the compression moves the peak."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="4" rx="1.2"/><rect x="3" y="11.5" width="12" height="4" rx="1.2"/><rect x="3" y="18" width="7" height="3" rx="1.2"/></svg>Time slices</button>
-      <button class="tab" role="tab" aria-selected="false" data-view="v6" title="Five methodological priorities for long-term energy models."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l3 3 4-5 4 5 4-4"/><path d="M4 17h16M4 20h10"/></svg>Priorities</button>
-      <button class="tab" role="tab" aria-selected="false" data-view="v7" title="Timing determines the capacity credit, and the capacity credit determines the mix and the cost."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="15" height="9" rx="2"/><path d="M18 11h2.5v3H18"/><path d="M6.5 12.5h1.5m2.5 0h1.5"/></svg>Capacity credit</button>
-    </nav>
+          <div class="tgroup"><h2 class="tgroup-l">Three things set a national curve: when demand arrives, which drivers move it, and how many curves the week holds</h2>
+          <button class="tab on" role="tab" aria-selected="true" data-view="v1" title="Electrification changes when a country draws power, and that timing now enters the capacity decision."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>When demand arrives</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="v2" title="Four groups of drivers set demand profiles, and no two sectors weight them the same way."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>Demand drivers</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="v3" title="A country's demand is a family of curves, and planning must cover the most demanding one."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3.5 0 3.5-9 7-9s3.5 9 7 9 3.5-5 4-5"/><path d="M3 20h18"/></svg>Family of curves</button>
+          </div>
+          <div class="tgroup"><h2 class="tgroup-l">The curve leaves two measures: residual demand for wind and solar, and the slices a model keeps of the year</h2>
+          <button class="tab" role="tab" aria-selected="false" data-view="v4" title="Wind and solar reduce residual demand to 1.7 GW at their best hour, while 99% of the year requires more than 10 GW."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a6 6 0 0 1 6-6h8"/><path d="M13 5.5 18.5 10 13 14.5"/><path d="M4 20h16"/></svg>Residual demand</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="v5" title="Most long-term models compress a year of hours into 10 to 64 time slices, and the compression moves the peak."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="4" rx="1.2"/><rect x="3" y="11.5" width="12" height="4" rx="1.2"/><rect x="3" y="18" width="7" height="3" rx="1.2"/></svg>Time slices</button>
+          </div>
+          <div class="tgroup"><h2 class="tgroup-l">Two decisions follow for planning: whether the model keeps the peak, and what the peak hour is worth</h2>
+          <button class="tab" role="tab" aria-selected="false" data-view="v6" title="Five priorities separate a model that keeps the peak from one that loses it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l3 3 4-5 4 5 4-4"/><path d="M4 17h16M4 20h10"/></svg>Priorities</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="v7" title="Flexible capacity covers 164 GW against a 130 GW need in the EU-27 in 2030, and timing decides how much of it counts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="15" height="9" rx="2"/><path d="M18 11h2.5v3H18"/><path d="M6.5 12.5h1.5m2.5 0h1.5"/></svg>Capacity credit</button>
+          </div>
+        </nav>
     <div class="dfoot">
       <a class="dlink" href="https://electrifysimon.github.io/electrify-planning/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back to the report</a>
       <span class="dmeta">IRENA 2026</span>
@@ -33,6 +39,7 @@
   </aside>
   <div class="dstage">
     <header class="dbar">
+      <h1 class="apex">The peak moves to another hour, and capacity follows it</h1>
       <section class="kpis" id="kpis" aria-label="Headline numbers"><div class="dkpi" id="kpis">
 
       <div class="kpi"><p class="t">Electricity share, 2024</p><p class="v">23%</p></div>
@@ -45,7 +52,7 @@
     </header>
     <main class="views">
     <section class="view on" id="v1" role="tabpanel" aria-label="When demand arrives">
-      <h2 class="flow-claim">Electrification changes when a country draws power, and that timing now enters the capacity decision.</h2>
+      <h3 class="flow-claim">Electrification changes when a country draws power, and that timing now enters the capacity decision.</h3>
       <div class="vgrid">
         <article class="card panel">
                   <p class="fig-n">Fig. 01</p><h3>Demand lifts across the whole year in winter, and every day carries a breakfast shoulder and an evening plateau</h3>
@@ -62,7 +69,7 @@
       </div>
     </section>
     <section class="view" id="v2" role="tabpanel" aria-label="Demand drivers">
-      <h2 class="flow-claim">Four groups of drivers set demand profiles, and each sector weights them differently.</h2>
+      <h3 class="flow-claim">Four groups of drivers set demand profiles, and no two sectors weight them the same way.</h3>
       <div class="vgrid">
         <article class="card panel">
                   <p class="fig-n">Fig. 03</p><h3>Offices peak at two in the afternoon, homes at nine at night, and one city carries both peaks from the same building stock</h3>
@@ -157,7 +164,7 @@
       </div>
     </section>
     <section class="view" id="v3" role="tabpanel" aria-label="Family of curves">
-      <h2 class="flow-claim">A country's demand is a family of curves, and planning must cover the most demanding one.</h2>
+      <h3 class="flow-claim">A country's demand is a family of curves, and planning must cover the most demanding one.</h3>
       <div class="vgrid">
         <article class="card panel full">
                   <p class="fig-n">Fig. 18</p><h3>Hourly demand profile for Germany across 2024, with the seasonal swing and the summer peak both visible.</h3>
@@ -186,7 +193,7 @@
       </div>
     </section>
     <section class="view" id="v4" role="tabpanel" aria-label="Residual demand">
-      <h2 class="flow-claim">Wind and solar reduce residual demand to 1.7 GW at their best hour, while 99% of the year requires more than 10 GW.</h2>
+      <h3 class="flow-claim">Wind and solar reduce residual demand to 1.7 GW at their best hour, while 99% of the year requires more than 10 GW.</h3>
       <div class="vgrid">
         <article class="card panel">
                   <p class="fig-n">Fig. 22</p><h3>Load duration curve and residual load duration curve for Germany in 2024.</h3>
@@ -209,7 +216,7 @@
       </div>
     </section>
     <section class="view" id="v5" role="tabpanel" aria-label="Time slices">
-      <h2 class="flow-claim">Most long-term models compress a year of hours into 10 to 64 time slices, and the compression moves the peak.</h2>
+      <h3 class="flow-claim">Most long-term models compress a year of hours into 10 to 64 time slices, and the compression moves the peak.</h3>
       <div class="vgrid">
         <article class="card panel full">
                   <p class="fig-n">Fig. 25</p><h3>Three slices a day keep the weekly shape and lose the hourly detail, which is the trade every long-term model makes</h3>
@@ -226,7 +233,7 @@
       </div>
     </section>
     <section class="view" id="v6" role="tabpanel" aria-label="Priorities">
-      <h2 class="flow-claim">Five methodological priorities for long-term energy models.</h2>
+      <h3 class="flow-claim">Five priorities separate a model that keeps the peak from one that loses it.</h3>
       <div class="vgrid">
         <article class="card panel full">
                   <p class="fig-n">Fig. 27</p><h3>Los Angeles builds the profile from the bottom up, and the evening peak survives every scenario</h3>
@@ -243,7 +250,7 @@
       </div>
     </section>
     <section class="view" id="v7" role="tabpanel" aria-label="Capacity credit">
-      <h2 class="flow-claim">Timing determines the capacity credit, and the capacity credit determines the mix and the cost.</h2>
+      <h3 class="flow-claim">Flexible capacity covers 164 GW against a 130 GW need in the EU-27 in 2030, and timing decides how much of it counts</h3>
       <div class="vgrid">
         <article class="card panel">
                   <p class="fig-n">Fig. 29</p><h3>Available upward and downward flexibility by technology, EU-27, 2030.</h3>
