@@ -183,3 +183,9 @@ body { background: var(--bg); color: var(--ink); font-family: Figtree, system-ui
   .dbrand .dname { height: 100%; justify-content: center; }
   .dbrand .dk { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+
+@media (max-width: 720px) { .dbrand { padding-top: 8px; } }
+
+@media (max-width: 720px) { .vgrid .panel .plot { height: 320px; } }
+
+@media (max-width: 720px) { .vgrid .panel:has(#chart-fig7slice) .plot { height: 400px; } }

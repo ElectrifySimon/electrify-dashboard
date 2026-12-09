@@ -87,6 +87,7 @@
         top: 18, bottom: (window.innerWidth < 720 ? 34 : 64) },
       visualMap: { min: 45, max: 70, calculable: false, orient: 'vertical', right: 2, top: 'center',
         itemWidth: 9, itemHeight: (window.innerWidth < 720 ? 90 : 120), textStyle: { color: MUTED, fontSize: 9.5 },
+        text: ['70 GW', '45 GW'], textGap: 6,
         inRange: { color: ['#EFF2F5', '#C8D3E1', '#95ADC9', '#6F96BC', '#0073AB'] } },
       series: [{ type: 'heatmap', data: data, itemStyle: { borderColor: '#fff', borderWidth: 1 },
         emphasis: { itemStyle: { borderColor: INK, borderWidth: 1 } } }]
@@ -129,7 +130,7 @@
       prev = res;
     });
     return base({
-      xAxis: Object.assign(base().xAxis, { data: cats, axisLabel: { color: MUTED, fontSize: 10.5, interval: 3 } }),
+      xAxis: Object.assign(base().xAxis, { data: cats, axisLabel: { color: MUTED, fontSize: 10.5, interval: window.innerWidth < 720 ? 0 : 3 } }),
       yAxis: Object.assign(base().yAxis, {}),
       series: [{
         name: 'Hour-on-hour change', type: 'bar', data: data, barWidth: '62%',
@@ -175,7 +176,7 @@
       baseA.push(r1(r[1] * 100)); biz.push(r1(r[4] * 100)); per.push(r1(r[5] * 100));
     });
     return base({
-      xAxis: Object.assign(base().xAxis, { data: cats, axisLabel: { color: MUTED, fontSize: 10.5, interval: 3 } }),
+      xAxis: Object.assign(base().xAxis, { data: cats, axisLabel: { color: MUTED, fontSize: 10.5, interval: window.innerWidth < 720 ? 0 : 3 } }),
       series: [
         lineSeries('Baseline', baseA, '#94a3b8', { lineStyle: { width: 1.6, type: 'dashed', color: '#94a3b8' } }),
         lineSeries('Business use, load shifted', biz, ACC),
@@ -201,7 +202,7 @@
         { lineStyle: { width: i === 0 ? 2.2 : 1.5, color: colors[i] } });
     });
     return base({
-      xAxis: Object.assign(base().xAxis, { data: cats, axisLabel: { color: MUTED, fontSize: 10.5, interval: 3 } }),
+      xAxis: Object.assign(base().xAxis, { data: cats, axisLabel: { color: MUTED, fontSize: 10.5, interval: window.innerWidth < 720 ? 0 : 3 } }),
       yAxis: Object.assign(base().yAxis, { max: 100 }),
       series: out,
       grid: Object.assign(base().grid, { bottom: 46 }),

@@ -240,10 +240,10 @@
         formatter: function (v) { return DAYS[Math.round(v / 24)] || ''; } },
       splitLine: { show: false } };
   }
-  var HOURAX = { type: 'value', min: 0, max: 168,
+  var HOURAX = { type: 'value', min: 0, max: 168, interval: 24,
     axisLine: { lineStyle: { color: '#cbd5e1' } }, axisTick: { show: false },
-    axisLabel: { color: MUTED, fontSize: 10.5, interval: 24,
-      formatter: function (v) { return DAYS[Math.round(v / 24)] || ''; } },
+    axisLabel: { color: MUTED, fontSize: window.innerWidth < 720 ? 9.5 : 10.5, interval: 0, hideOverlap: false,
+      formatter: function (v) { return v % 24 === 0 ? (DAYS[Math.round(v / 24)] || '') : ''; } },
     splitLine: { show: false } };
   var GWAX = { type: 'value', name: 'GW', nameTextStyle: { color: MUTED, fontSize: 10 },
     axisLine: { show: false }, axisTick: { show: false },
@@ -267,13 +267,20 @@
     }
     return {
       animation: false,
-      title: [
+      title: window.innerWidth < 720 ? [
+        { text: 'Actual demand, wind and solar', left: 4, top: 0, textStyle: { fontSize: 10, color: MUTED, fontWeight: 600 } },
+        { text: 'Three time slices per day', left: 4, top: '52%', textStyle: { fontSize: 10, color: MUTED, fontWeight: 600 } }
+      ] : [
         { text: 'Actual demand, wind and solar', left: '2%', top: 0, textStyle: { fontSize: 11, color: MUTED, fontWeight: 600 } },
         { text: 'Three time slices per day', left: '54%', top: 0, textStyle: { fontSize: 11, color: MUTED, fontWeight: 600 } }
       ],
-      grid: [{ left: '7%', right: '52%', top: 36, bottom: 58 },
-             { left: '55%', right: '3%', top: 36, bottom: 58 }],
-      legend: legend(),
+      grid: window.innerWidth < 720
+        ? [{ left: 34, right: 8, top: 24, bottom: '54%' }, { left: 34, right: 8, top: '56%', bottom: 74 }]
+        : [{ left: '7%', right: '52%', top: 36, bottom: 58 }, { left: '55%', right: '3%', top: 36, bottom: 58 }],
+      legend: window.innerWidth < 720
+        ? { bottom: 0, left: 4, type: 'plain', icon: 'roundRect', itemWidth: 7, itemHeight: 7, itemGap: 7,
+            textStyle: { color: MUTED, fontSize: 9 } }
+        : legend(),
       xAxis: [Object.assign({}, HOURAX, { gridIndex: 0 }), Object.assign({}, HOURAX, { gridIndex: 1 })],
       yAxis: [Object.assign({}, GWAX, { gridIndex: 0 }), Object.assign({}, GWAX, { gridIndex: 1 })],
       series: [
