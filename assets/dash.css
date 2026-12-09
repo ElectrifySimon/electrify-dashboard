@@ -86,7 +86,8 @@ body { background: var(--bg); color: var(--ink); font-family: Figtree, system-ui
 }
 
 /* ---- polish layer: rail depth, wash, card elevation (DashElectrify finish) ---- */
-.dash { grid-template-columns: 252px minmax(0, 1fr); }
+.dash { grid-template-columns: 252px minmax(0, 1fr); min-width: 0; }
+@media (max-width: 720px) { .dash { grid-template-columns: minmax(0, 1fr); } }
 .drail { padding: 16px 12px 12px; gap: 0; background: var(--surface);
   box-shadow: inset -1px 0 0 var(--line), 0 10px 30px rgba(8,19,31,.06); }
 .dbrand { display: flex; align-items: flex-start; gap: 11px; padding: 4px 6px 16px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
@@ -133,3 +134,7 @@ body { background: var(--bg); color: var(--ink); font-family: Figtree, system-ui
     scroll-snap-type: x mandatory; gap: 8px; }
   .dstage .dbar .kpis .dkpi .kpi { flex: 0 0 152px; scroll-snap-align: start; }
 }
+
+/* grid children must not stretch to their scroller content */
+.dstage, .dbar, .views, .view, .vgrid { min-width: 0; }
+.views { overflow-x: hidden; }
